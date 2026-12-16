@@ -807,8 +807,9 @@
         </div>
         <div class="header-actions">
           <a class="btn-link" href="./index.html">← Trung tâm 31 chủ đề</a>
+          <a class="btn-link btn-primary" href="./lab.html" id="top-lab-link">Phòng Lab Trực Quan</a>
           <a class="btn-link" href="./mindmap.html">Sơ đồ tư duy →</a>
-          <a class="btn-link btn-primary" href="./AIModel.html">Giáo trình AI Model (43 bài)</a>
+          <a class="btn-link" href="./AIModel.html">Lab AI Model (7 bước)</a>
           <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Đổi giao diện sáng tối">
             <span class="theme-to-dark">☾ Giao diện tối</span>
             <span class="theme-to-light">☀ Giao diện sáng</span>
@@ -842,12 +843,12 @@
         </div>
 
         <article class="topic-card" id="topic-view" aria-live="polite">
-          <div id="ai-banner" class="ai-banner" hidden>
+          <div id="ai-banner" class="ai-banner">
             <div>
-              <strong>Muốn đi sâu từng chương của 7 tài liệu AI Model?</strong>
-              <div style="font-size:0.84rem;color:var(--muted);">Xem giáo trình 43 bài học chi tiết (LLM, GRPO, Eval Harness, RAG, Coding Agent, Diffusion, SAE).</div>
+              <strong id="lab-banner-title">Thực hành trực quan &amp; Mô phỏng tương tác cho chủ đề này</strong>
+              <div id="lab-banner-sub" style="font-size:0.84rem;color:var(--muted);">Chạy mô phỏng công thức, xem cơ chế hoạt động từng bước và làm quiz kiểm tra hiểu.</div>
             </div>
-            <a class="btn-link btn-primary" href="./AIModel.html">Mở giáo trình AI Model →</a>
+            <a id="lab-banner-link" class="btn-link btn-primary" href="./lab.html">Mở Phòng Lab Trực Quan →</a>
           </div>
 
           <div class="topic-header">
@@ -1282,7 +1283,19 @@
 
       function renderCurrentTopic() {
         const { topic, index } = TOPIC_MAP.get(currentSlug);
-        document.getElementById("ai-banner").hidden = topic.slug !== "ai-model";
+        const isAi = topic.slug === "ai-model";
+        const labHref = isAi ? "./AIModel.html" : `./lab.html?t=${topic.slug}`;
+        document.getElementById("ai-banner").hidden = false;
+        document.getElementById("lab-banner-title").textContent = isAi
+          ? "Học AI Model qua 7 Phòng Thí Nghiệm Trực Quan (Tokenizer → Diffusion & SAE)"
+          : `Học ${topic.name} qua Mô Phỏng Tương Tác & Quiz Kiểm Tra`;
+        document.getElementById("lab-banner-sub").textContent = isAi
+          ? "Chạy trực tiếp Q/K/V Attention, Temperature, GRPO, RAG Hybrid, Agent Harness và Diffusion."
+          : "Đi từ bài toán thực tế → công thức cốt lõi → mô phỏng chạy số thật → quiz 3 bước.";
+        const labBannerLink = document.getElementById("lab-banner-link");
+        labBannerLink.href = labHref;
+        labBannerLink.textContent = isAi ? "Mở Lab AI Model (7 bước) →" : "Mở Phòng Lab Trực Quan →";
+        document.getElementById("top-lab-link").href = labHref;
         document.getElementById("topic-domain").textContent = topic.domainName;
         document.getElementById("topic-title").textContent = topic.name;
         document.getElementById("topic-tagline").textContent = topic.tagline;

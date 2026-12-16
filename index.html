@@ -978,9 +978,10 @@
           <p class="brand-sub">“What I cannot create, I do not understand.” — Theo dõi 31 chủ đề &amp; 383 dự án từ <span class="mono">build-your-own-x</span></p>
         </div>
         <div class="header-actions">
-          <a class="btn-link btn-primary" href="./mindmap.html">Học qua Sơ đồ tư duy →</a>
+          <a class="btn-link btn-primary" href="./lab.html">31 Phòng Lab Trực Quan →</a>
+          <a class="btn-link" href="./mindmap.html">Sơ đồ tư duy</a>
           <a class="btn-link" href="./topic.html">Sổ tay 31 chủ đề</a>
-          <a class="btn-link" href="./AIModel.html">Giáo trình AI Model</a>
+          <a class="btn-link" href="./AIModel.html">Lab AI Model</a>
           <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Đổi giao diện sáng tối">
             <span class="theme-to-dark">☾ Giao diện tối</span>
             <span class="theme-to-light">☀ Giao diện sáng</span>
@@ -1002,8 +1003,8 @@
           <span class="stat-val mono" id="stat-done">0 / 383 (0%)</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">AI Model chuyên sâu</span>
-          <span class="stat-val mono" id="stat-aimodel">0 / 43 bài</span>
+          <span class="stat-label">Phòng Lab trực quan</span>
+          <span class="stat-val mono" id="stat-aimodel">0 / 97 bước</span>
         </div>
         <div class="stat-card">
           <span class="stat-label">Chủ đề hoàn thành</span>
@@ -1124,6 +1125,8 @@
       const STORAGE_KEY = "byox_tracker_v1";
       const CONCEPTS_KEY = "byox_concepts_v1";
       const AIMODEL_KEY = "byox_aimodel_lessons_v1";
+      const LABS_KEY = "byox_labs_v1";
+      const AI_LAB_KEY = "byox_aimodel_lab_v1";
       const THEME_KEY = "byox-color-scheme";
       const PAYLOAD = JSON.parse(document.getElementById("byox-data").textContent);
       const DOMAINS = PAYLOAD.domains;
@@ -1145,6 +1148,8 @@
       let state = loadState();
       let conceptState = loadJsonSafe(CONCEPTS_KEY, { version: 1, pillars: {} });
       let aiModelState = loadJsonSafe(AIMODEL_KEY, { version: 1, lessons: {} });
+      let labsState = loadJsonSafe(LABS_KEY, { version: 1, done: {}, quiz: {} });
+      let aiLabState = loadJsonSafe(AI_LAB_KEY, { version: 1, done: {}, quiz: {} });
       const filters = {
         query: "",
         status: "",
@@ -1267,6 +1272,14 @@
           aiModelState = loadJsonSafe(AIMODEL_KEY, { version: 1, lessons: {} });
           refreshAllUI();
         }
+        if (e.key === LABS_KEY) {
+          labsState = loadJsonSafe(LABS_KEY, { version: 1, done: {}, quiz: {} });
+          refreshAllUI();
+        }
+        if (e.key === AI_LAB_KEY) {
+          aiLabState = loadJsonSafe(AI_LAB_KEY, { version: 1, done: {}, quiz: {} });
+          refreshAllUI();
+        }
       });
 
       // Populate domain pills
@@ -1364,18 +1377,19 @@
 
         const actions = document.createElement("div");
         actions.className = "cat-actions";
-        const studyHref = cat.slug === "ai-model" ? "./AIModel.html" : `./topic.html?t=${cat.slug}`;
-        const studyLabel = cat.slug === "ai-model" ? "Học kiến thức AI Model (43 bài) →" : "Học kiến thức chủ đề →";
+        const labHref = cat.slug === "ai-model" ? "./AIModel.html" : `./lab.html?t=${cat.slug}`;
+        const labLabel = cat.slug === "ai-model" ? "Mở Lab AI Model (7 bước) →" : "Mở Phòng Lab Trực Quan →";
+        const studyHref = `./topic.html?t=${cat.slug}`;
         const mapHref = cat.slug === "ai-model" ? "./mindmap.html?mode=ai" : `./mindmap.html?mode=all&focus=${cat.slug}`;
         actions.innerHTML = `
           <div class="cat-action-btns">
-            <a class="btn-link btn-primary" href="${studyHref}">${studyLabel}</a>
+            <a class="btn-link btn-primary" href="${labHref}">${labLabel}</a>
+            <a class="btn-link" href="${studyHref}">Sổ tay 5 trụ cột</a>
             <a class="btn-link" href="${mapHref}">Sơ đồ nhánh</a>
             <button type="button" class="mark-cat-done">Xong cả mục</button>
             <button type="button" class="clear-cat-done">Bỏ chọn mục</button>
           </div>
           <div class="cat-action-btns">
-            ${cat.slug === "ai-model" ? `<a class="btn-link" href="./topic.html?t=ai-model">Tóm tắt 5 trụ cột</a>` : ""}
             <a class="btn-link" href="https://github.com/codecrafters-io/build-your-own-x#${cat.readmeAnchor}" target="_blank" rel="noopener noreferrer">Xem mục gốc ↗</a>
           </div>
         `;
@@ -1575,11 +1589,15 @@
           nRef.btn.classList.toggle("is-active", filters.category === cat.slug);
         }
 
-        const aiDone = Object.values(aiModelState.lessons || {}).filter(Boolean).length;
+        const aiStepsDone = Object.values(aiLabState.done || {}).filter(Boolean).length;
+        const otherStepsDone = Object.values(labsState.done || {}).reduce((acc, obj) => {
+          return acc + (obj && typeof obj === "object" ? Object.values(obj).filter(Boolean).length : 0);
+        }, 0);
+        const totalLabSteps = aiStepsDone + otherStepsDone;
         const pct = ((totalDone / TOTAL_ITEMS) * 100).toFixed(1);
         document.getElementById("stat-concepts").textContent = `${masteredPillars} / ${TOTAL_PILLARS} trụ cột`;
         document.getElementById("stat-done").textContent = `${totalDone} / ${TOTAL_ITEMS} (${Math.round((totalDone / TOTAL_ITEMS) * 100)}%)`;
-        document.getElementById("stat-aimodel").textContent = `${aiDone} / 43 bài`;
+        document.getElementById("stat-aimodel").textContent = `${totalLabSteps} / 97 bước`;
         document.getElementById("stat-cats").textContent = `${completedCats} / ${CATEGORIES.length}`;
         document.getElementById("overall-progress").value = totalDone;
         document.getElementById("overall-pct").textContent = `${pct}%`;
@@ -1798,9 +1816,15 @@
         }
       });
 
-      // Export & Import JSON
+      // Export & Import JSON (includes tracker + labs + AI lab + concepts)
       document.getElementById("export-btn").addEventListener("click", () => {
-        const payload = JSON.stringify(state, null, 2);
+        const exportObj = {
+          ...state,
+          labs: labsState,
+          aiLab: aiLabState,
+          concepts: conceptState
+        };
+        const payload = JSON.stringify(exportObj, null, 2);
         const blob = new Blob([payload], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -1838,6 +1862,18 @@
           }
           state = { version: 1, items: nextItems };
           saveState();
+          if (parsed.labs && typeof parsed.labs === "object") {
+            labsState = parsed.labs;
+            try { localStorage.setItem(LABS_KEY, JSON.stringify(labsState)); } catch {}
+          }
+          if (parsed.aiLab && typeof parsed.aiLab === "object") {
+            aiLabState = parsed.aiLab;
+            try { localStorage.setItem(AI_LAB_KEY, JSON.stringify(aiLabState)); } catch {}
+          }
+          if (parsed.concepts && typeof parsed.concepts === "object") {
+            conceptState = parsed.concepts;
+            try { localStorage.setItem(CONCEPTS_KEY, JSON.stringify(conceptState)); } catch {}
+          }
           refreshAllUI();
           showToast(`Đã nhập ${importedCount} mục tiến độ.`);
         } catch {

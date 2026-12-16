@@ -1527,10 +1527,17 @@
             renderReader();
           });
           actRow.appendChild(markBtn);
+          if (node.kind === "topic") {
+            const labLink = document.createElement("a");
+            labLink.className = "btn-link btn-primary";
+            labLink.href = node.slug === "ai-model" ? "./AIModel.html" : `./lab.html?t=${node.slug}`;
+            labLink.textContent = "Mở Phòng Lab ↗";
+            actRow.appendChild(labLink);
+          }
           const extLink = document.createElement("a");
           extLink.className = "btn-link";
           extLink.href = node.kind === "topic" ? `./topic.html?t=${node.slug}` : `./AIModel.html#${node.id}`;
-          extLink.textContent = node.kind === "topic" ? "Mở sổ tay ↗" : "Mở giáo trình ↗";
+          extLink.textContent = node.kind === "topic" ? "Mở sổ tay ↗" : "Mở Lab AI ↗";
           actRow.appendChild(extLink);
           inspContent.appendChild(actRow);
         } else {
