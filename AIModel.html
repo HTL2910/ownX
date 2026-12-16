@@ -343,6 +343,118 @@
       place-items: center;
       font-size: 0.68rem;
       border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .hm-cell:hover { outline: 1.5px solid var(--blue); }
+
+    .theory-det {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .theory-sum {
+      cursor: pointer;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      list-style: none;
+    }
+    .theory-sum::-webkit-details-marker { display: none; }
+    .theory-body {
+      padding: 0.25rem 0.85rem 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+    .formula-pill {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      overflow-x: auto;
+    }
+    .qkv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.5rem;
+    }
+    .qkv-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.6rem;
+      font-size: 0.8rem;
+    }
+    .math-steps {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .math-steps strong { color: var(--text); }
+    .calc-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .calc-head {
+      padding: 0.55rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+    }
+    .calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      min-width: 600px;
+    }
+    .calc-table th, .calc-table td {
+      padding: 0.42rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .calc-table th:first-child, .calc-table td:first-child,
+    .calc-table th:nth-child(2), .calc-table td:nth-child(2) { text-align: left; }
+    .calc-table th {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+    .calc-table tr.is-top { background: var(--brand-soft); font-weight: 700; }
+    .calc-table tr.is-masked { opacity: 0.45; }
+    .blend-box {
+      padding: 0.55rem 0.8rem;
+      font-size: 0.8rem;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
     }
 
     /* Lab 3: Decoding */
@@ -537,7 +649,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script id="aimodel-lab-data" type="application/json">{"chapters":[{"id":"step-1","num":1,"title":"Tokenization & Embeddings — Chữ biến thành số & tọa độ","trackerId":"4d96c8b271","problem":"Máy tính không đọc được chữ cái hay ngữ nghĩa tiếng Việt như mắt người. Trước khi suy nghĩ bất cứ điều gì, AI phải cắt câu chữ thành từng mảnh nhỏ (Token) rồi đặt mỗi mảnh lên một bản đồ tọa độ không gian.","points":["LLM không đọc từng ký tự đơn lẻ — nó băm từ thành các mảnh subword (BPE) gán mã số nguyên.","Vì nhìn nguyên cục mảnh chữ (ví dụ 'straw' + 'berry'), LLM rất hay đếm sai số chữ cái bên trong từ.","Embeddings biến mỗi mã số thành tọa độ: hai từ gần nghĩa sẽ có mũi tên vector chĩa gần cùng một hướng (Cosine Similarity cao)."],"quiz":{"q":"Khi bạn hỏi LLM: 'Từ strawberry có bao nhiêu chữ r?', tại sao mô hình dễ trả lời sai (bảo có 2 chữ)?","options":["Vì nó không biết đếm số nói chung","Vì Tokenizer gộp các chữ thành cục token ID nên mô hình không nhìn thấy từng ký tự r rời rạc","Vì dữ liệu huấn luyện thiếu từ strawberry"],"answer":1,"explain":"Chuẩn! Mô hình chỉ nhận được vài con số đại diện cho cả cụm chữ (như 'str', 'aw', 'berry'), chứ không thấy danh sách từng ký tự riêng lẻ."}},{"id":"step-2","num":2,"title":"Self-Attention & Causal Mask — Cách mô hình hiểu ngữ cảnh","trackerId":"4d96c8b271","problem":"Cùng một từ 'Ngân hàng' hay đại từ 'nó', nhưng đứng cạnh 'bờ sông' nghĩa khác hẳn đứng cạnh 'khoản vay'. Làm sao mô hình biết phải liếc sang từ nào trong câu để hiểu đúng nghĩa mà lại không nhìn trộm đáp án tương lai?","points":["Self-Attention cho mỗi từ tự động chấm điểm xem nó cần 'mượn ngữ cảnh' từ các từ xung quanh bao nhiêu phần trăm.","Ngữ cảnh quyết định đường nối: từ 'nó' tự dồn trọng số về 'Con mèo', còn 'Ngân hàng' đổi hướng theo 'sông' hay 'khoản vay'.","Causal Mask (tam giác đen) ép mỗi từ chỉ được phép nhìn quá khứ bên trái — nhờ đó GPT học đoán chữ kế tiếp trung thực và sinh từng chữ nối đuôi được."],"quiz":{"q":"Nếu vô tình tắt Causal Mask (mặt nạ che tương lai) lúc huấn luyện mô hình GPT, chuyện gì xảy ra?","options":["Mô hình học nhanh hơn và thông minh hơn gấp đôi","Mô hình nhìn trộm luôn đáp án đứng sau nên loss lúc học cực thấp nhưng sập hoàn toàn khi sinh chữ thật","Mô hình chỉ bị chậm đi chứ chất lượng không đổi"],"answer":1,"explain":"Chính xác! Lúc học có sẵn cả câu nên nhìn trộm được chữ sau; lúc chạy thật chưa có chữ tương lai thì mô hình hoàn toàn mất phương hướng."}},{"id":"step-3","num":3,"title":"Transformer Block & Decoding — Từ bảng xác suất đến câu trả lời","trackerId":"4d96c8b271","problem":"Sau khi trộn ngữ cảnh, đầu ra cuối của LLM không phải 1 chữ duy nhất mà là bảng điểm cho hàng chục nghìn từ ứng viên. Vậy cơ chế nào giữ thông tin không rơi rụng qua hàng chục tầng, và vặn nút nào để AI viết code chuẩn xác hay viết văn bay bổng?","points":["Một tầng Transformer chỉ gồm 2 việc: Attention (giao tiếp giữa các từ) + MLP (xử lý & nhớ tri thức bên trong từng từ) chạy trên đường cao tốc Residual.","Temperature thấp (~0.1–0.2) gom toàn bộ xác suất vào đáp án chắc ăn nhất; Temperature cao (>1.2) làm phẳng bảng điểm giúp sáng tạo nhưng dễ bịa đặt.","Top-k cắt bỏ phần đuôi các từ xác suất quá nhỏ để mô hình không đột nhiên phun ra chữ vô nghĩa."],"quiz":{"q":"Bạn cần dùng LLM trích xuất dữ liệu khách hàng ra đúng định dạng JSON chuẩn xác tuyệt đối. Nên chỉnh Temperature thế nào?","options":["Chỉnh thấp (0.0 – 0.2) để luôn chọn token xác suất cao và ổn định nhất","Chỉnh cao (1.5 – 2.0) để mô hình linh hoạt hơn","Temperature không ảnh hưởng tới định dạng JSON"],"answer":0,"explain":"Đúng! Tác vụ cần độ chính xác, code hoặc JSON luôn dùng Temperature thấp; chỉ nâng cao khi viết truyện hoặc brainstorm ý tưởng."}},{"id":"step-4","num":4,"title":"Reasoning Models — Suy nghĩ nhiều lượt (Majority Voting & GRPO)","trackerId":"a013b74d46","problem":"Với câu hỏi toán hoặc debug hóc búa, trả lời ngay lập tức trong 1 nhịp rất dễ tính nhầm. Làm sao dạy AI biết suy nghĩ nháp từng bước (như DeepSeek-R1) và tự chấm điểm cải thiện mà không làm nổ tung VRAM?","points":["Inference-Time Scaling: thay vì chỉ phình to model, cho phép mô hình suy nghĩ dài hơn hoặc chạy song song N luồng rồi lấy đáp án số đông (Majority Voting).","RLVR (Học tăng cường có thưởng kiểm chứng được): dùng bài toán có đáp án đúng/sai rõ ràng để tự thưởng cho chuỗi suy luận ra kết quả đúng.","GRPO bỏ hẳn mạng Critic/Value khổng lồ của PPO bằng cách so điểm tương đối ngay trong nhóm các câu trả lời cho cùng một câu hỏi."],"quiz":{"q":"Điểm sáng kiến trúc giúp GRPO tiết kiệm gần một nửa VRAM so với thuật toán PPO truyền thống là gì?","options":["GRPO không cần cập nhật trọng số mô hình","GRPO lấy trung bình phần thưởng của nhóm câu trả lời cùng prompt làm chuẩn so sánh, bỏ hẳn mạng Critic riêng","GRPO chỉ huấn luyện trên câu trả lời dài đúng 1 dòng"],"answer":1,"explain":"Chuẩn luôn! PPO phải nuôi thêm 1 mạng Critic to ngang LLM để ước lượng baseline; GRPO tự tính baseline ngay từ nhóm rollouts."}},{"id":"step-5","num":5,"title":"RAG & Hybrid Search — Nối dữ liệu riêng để diệt ảo giác","trackerId":"1be5f595e9","problem":"LLM bị đóng băng kiến thức ở ngày cắt dữ liệu và không hề biết tài liệu nội bộ hay mã lỗi công ty bạn. Nhưng tại sao nhiều hệ thống RAG chỉ dùng tìm kiếm ngữ nghĩa (Vector) vẫn trả về sai tài liệu hoặc nhầm năm?","points":["Đừng Fine-tune để nhồi sự thật thay đổi liên tục — hãy dùng RAG để tìm đúng đoạn tài liệu liên quan rồi nhét vào prompt lúc hỏi.","Vector Search giỏi hiểu đồng nghĩa ('nghỉ ốm' ↔ 'chế độ bệnh') nhưng hay trượt với mã số chính xác như 'ERR_504'.","Hybrid Search (BM25 + Vector) kết hợp lọc cứng Metadata (year=2025) mới là công thức tìm kiếm sạch và chuẩn xác."],"quiz":{"q":"Khi người dùng hỏi 'Doanh thu quý 4 năm 2025 là bao nhiêu?' trong kho có báo cáo các năm 2023, 2024, 2025, cách nào chặn nhầm lẫn triệt để nhất?","options":["Tăng Temperature lên 1.5 cho model tự đoán","Trích xuất điều kiện lọc cứng Metadata (year = 2025) trước khi xếp hạng đoạn văn","Đổi mô hình embedding lớn hơn"],"answer":1,"explain":"Chính xác! Văn phong báo cáo năm 2023 và 2025 gần như giống hệt nhau về vector; chỉ có Metadata Filter mới lọc chuẩn tuyệt đối theo năm."}},{"id":"step-6","num":6,"title":"Coding Agent Harness — Vòng lặp 20 dòng, Sandbox & Auto-Compact 80%","trackerId":"6c91f9d625","problem":"Bản thân vòng lặp gọi LLM và tool của một Coding Agent chỉ dài khoảng 20 dòng code. Vậy thứ gì biến một script đơn giản thành trợ lý lập trình top đầu mà lại không phá hỏng máy tính hay tràn bộ nhớ hội thoại?","points":["Harness Engineering (tools, LSP diagnostics, sandbox, evals) quyết định hiệu năng thực tế chứ không chỉ riêng model.","Mọi lệnh shell nguy hiểm phải đi qua cổng xin phép (Permission Gate) và chạy bên trong Docker/Modal Sandbox cô lập.","Khi bộ nhớ hội thoại chạm ~80% giới hạn, hệ thống tự động nén các log tool cũ (Auto-Compact) để giữ chỗ cho suy luận tiếp theo."],"quiz":{"q":"Vì sao Coding Agent kích hoạt nén ngữ cảnh (Auto-Compact) ở mức ~80% Context Window thay vì đợi đầy 100%?","options":["Vì để dành chỗ chứa kết quả trả về của tool kế tiếp và tránh suy giảm trí thông minh ở vùng sát trần","Vì API không cho phép gửi quá 80% số token","Vì sau 80% thì mô hình tự động tắt"],"answer":0,"explain":"Chuẩn! Đụng trần 100% là kẹt cứng không chạy thêm được bước đọc file/test nào nữa, đồng thời LLM cũng dễ quên chi tiết ở vùng quá đầy."}},{"id":"step-7","num":7,"title":"Diffusion & Superposition SAE — Sinh ảnh từ nhiễu & Nội soi neuron","trackerId":"d42c209aaa","problem":"Hai câu hỏi tưởng ngược nhau: (1) Làm sao AI biến một màn hình toàn nhiễu hạt thành bức ảnh rõ nét? (2) Làm sao ta nhìn vào bên trong hàng tỷ tham số để biết neuron nào đang nghĩ về 'con mèo' hay 'mã độc'?","points":["Diffusion học cách bóc từng lớp nhiễu Gaussian nhỏ qua nhiều bước lặp (UNet + Scheduler), thay vì cố vẽ lại toàn bộ ảnh trong 1 phát.","Superposition giải thích vì sao 1 neuron lại sáng lên cho nhiều thứ không liên quan: mạng nhồi nhiều khái niệm thưa vào ít chiều hơn bằng các góc đa diện đều.","Sparse Autoencoder (SAE) chiếu ngược vector kích hoạt lên không gian thưa lớn hơn (phạt L1) để tách ra từng đặc trưng đơn nghĩa dễ hiểu."],"quiz":{"q":"Điều kiện cốt lõi của dữ liệu thế giới thật giúp mạng nơ-ron nhồi được nhiều hơn n đặc trưng vào không gian n chiều (Superposition) là gì?","options":["Mọi đặc trưng luôn xuất hiện đồng thời cùng một lúc","Tính thưa (Sparsity): tại một thời điểm cụ thể chỉ có rất ít đặc trưng thực sự xuất hiện cùng nhau","Mạng không sử dụng hàm kích hoạt phi tuyến"],"answer":1,"explain":"Đúng! Vì các khái niệm hiếm khi bật cùng lúc nên nhiễu chồng lấn giữa các hướng vector gần-trực-giao vẫn nằm trong mức chịu được."}}],"refs":[{"title":"Build a Large Language Model (LLM) From Scratch","author":"Sebastian Raschka — PyTorch, GPT-2 124M","url":"https://github.com/rasbt/LLMs-from-scratch","trackerId":"4d96c8b271"},{"title":"Build a Reasoning Model From Scratch","author":"Sebastian Raschka — Qwen3, RLVR & GRPO","url":"https://github.com/rasbt/reasoning-from-scratch","trackerId":"a013b74d46"},{"title":"Custom LLM Evaluation Harness From Scratch","author":"Vinod Chugani — Python, asyncio & LiteLLM","url":"https://machinelearningmastery.com/building-a-custom-llm-evaluation-harness-in-python-from-scratch/","trackerId":"d42c209aaa"},{"title":"RAG for Document Search From Scratch","author":"LangChain — 5 Notebooks, 18 Kỹ thuật","url":"https://github.com/langchain-ai/rag-from-scratch","trackerId":"ed1a57f1de"},{"title":"Building a Coding Agent From Scratch","author":"Decoding AI — Harness Engineering (8 bài, 6 video)","url":"https://github.com/decodingai-magazine/building-a-coding-agent-from-scratch-course","trackerId":"1be5f595e9"},{"title":"Diffusion Models for Image Generation","author":"Hugging Face Diffusion Course — Unit 1.3","url":"https://huggingface.co/learn/diffusion-course/en/unit1/3","trackerId":"6c91f9d625"},{"title":"Sparse Autoencoders & Superposition","author":"ARENA 1.5.4 — Mechanistic Interpretability (~1.9 GiB GPU)","url":"https://learn.arena.education/chapter1_transformer_interp/34_superposition/","trackerId":"9b07c0e694"}]}</script>
+  <script id="aimodel-lab-data" type="application/json">{"chapters":[{"id":"step-1","num":1,"title":"Tokenization & Embeddings — Chữ biến thành số & tọa độ","trackerId":"4d96c8b271","problem":"Máy tính không đọc được chữ cái hay ngữ nghĩa tiếng Việt như mắt người. Trước khi suy nghĩ bất cứ điều gì, AI phải cắt câu chữ thành từng mảnh nhỏ (Token) rồi đặt mỗi mảnh lên một bản đồ tọa độ không gian.","points":["LLM không đọc từng ký tự đơn lẻ — nó băm từ thành các mảnh subword (BPE) gán mã số nguyên.","Vì nhìn nguyên cục mảnh chữ (ví dụ 'straw' + 'berry'), LLM rất hay đếm sai số chữ cái bên trong từ.","Embeddings biến mỗi mã số thành tọa độ: hai từ gần nghĩa sẽ có mũi tên vector chĩa gần cùng một hướng (Cosine Similarity cao)."],"quiz":{"q":"Khi bạn hỏi LLM: 'Từ strawberry có bao nhiêu chữ r?', tại sao mô hình dễ trả lời sai (bảo có 2 chữ)?","options":["Vì nó không biết đếm số nói chung","Vì Tokenizer gộp các chữ thành cục token ID nên mô hình không nhìn thấy từng ký tự r rời rạc","Vì dữ liệu huấn luyện thiếu từ strawberry"],"answer":1,"explain":"Chuẩn! Mô hình chỉ nhận được vài con số đại diện cho cả cụm chữ (như 'str', 'aw', 'berry'), chứ không thấy danh sách từng ký tự riêng lẻ."}},{"id":"step-2","num":2,"title":"Self-Attention & Causal Mask — Cách mô hình hiểu ngữ cảnh","trackerId":"4d96c8b271","problem":"Cùng một từ 'Ngân hàng' hay đại từ 'nó', nhưng đứng cạnh 'bờ sông' nghĩa khác hẳn đứng cạnh 'khoản vay'. Làm sao mô hình biết phải liếc sang từ nào trong câu để hiểu đúng nghĩa mà lại không nhìn trộm đáp án tương lai?","points":["Mỗi từ tạo 3 vector từ embedding: Q (Query — đang tìm gì), K (Key — nhãn giới thiệu), V (Value — nội dung mang theo); chấm điểm từng cặp bằng tích vô hướng Q·K / √d_k rồi qua Softmax ra %.","Ngữ cảnh quyết định đường nối: từ 'nó' tự dồn trọng số về 'Con mèo', còn 'Ngân hàng' đổi hướng theo 'sông' hay 'khoản vay'.","Causal Mask (M = −∞ ở ô tương lai) khiến e^(−∞) = 0, ép mỗi từ chỉ được nhìn quá khứ bên trái để sinh từng chữ nối đuôi trung thực."],"quiz":{"q":"Nếu vô tình tắt Causal Mask (mặt nạ che tương lai) lúc huấn luyện mô hình GPT, chuyện gì xảy ra?","options":["Mô hình học nhanh hơn và thông minh hơn gấp đôi","Mô hình nhìn trộm luôn đáp án đứng sau nên loss lúc học cực thấp nhưng sập hoàn toàn khi sinh chữ thật","Mô hình chỉ bị chậm đi chứ chất lượng không đổi"],"answer":1,"explain":"Chính xác! Lúc học có sẵn cả câu nên nhìn trộm được chữ sau; lúc chạy thật chưa có chữ tương lai thì mô hình hoàn toàn mất phương hướng."}},{"id":"step-3","num":3,"title":"Transformer Block & Decoding — Từ bảng xác suất đến câu trả lời","trackerId":"4d96c8b271","problem":"Sau khi trộn ngữ cảnh, đầu ra cuối của LLM không phải 1 chữ duy nhất mà là bảng điểm cho hàng chục nghìn từ ứng viên. Vậy cơ chế nào giữ thông tin không rơi rụng qua hàng chục tầng, và vặn nút nào để AI viết code chuẩn xác hay viết văn bay bổng?","points":["Một tầng Transformer chỉ gồm 2 việc: Attention (giao tiếp giữa các từ) + MLP (xử lý & nhớ tri thức bên trong từng từ) chạy trên đường cao tốc Residual.","Temperature thấp (~0.1–0.2) gom toàn bộ xác suất vào đáp án chắc ăn nhất; Temperature cao (>1.2) làm phẳng bảng điểm giúp sáng tạo nhưng dễ bịa đặt.","Top-k cắt bỏ phần đuôi các từ xác suất quá nhỏ để mô hình không đột nhiên phun ra chữ vô nghĩa."],"quiz":{"q":"Bạn cần dùng LLM trích xuất dữ liệu khách hàng ra đúng định dạng JSON chuẩn xác tuyệt đối. Nên chỉnh Temperature thế nào?","options":["Chỉnh thấp (0.0 – 0.2) để luôn chọn token xác suất cao và ổn định nhất","Chỉnh cao (1.5 – 2.0) để mô hình linh hoạt hơn","Temperature không ảnh hưởng tới định dạng JSON"],"answer":0,"explain":"Đúng! Tác vụ cần độ chính xác, code hoặc JSON luôn dùng Temperature thấp; chỉ nâng cao khi viết truyện hoặc brainstorm ý tưởng."}},{"id":"step-4","num":4,"title":"Reasoning Models — Suy nghĩ nhiều lượt (Majority Voting & GRPO)","trackerId":"a013b74d46","problem":"Với câu hỏi toán hoặc debug hóc búa, trả lời ngay lập tức trong 1 nhịp rất dễ tính nhầm. Làm sao dạy AI biết suy nghĩ nháp từng bước (như DeepSeek-R1) và tự chấm điểm cải thiện mà không làm nổ tung VRAM?","points":["Inference-Time Scaling: thay vì chỉ phình to model, cho phép mô hình suy nghĩ dài hơn hoặc chạy song song N luồng rồi lấy đáp án số đông (Majority Voting).","RLVR (Học tăng cường có thưởng kiểm chứng được): dùng bài toán có đáp án đúng/sai rõ ràng để tự thưởng cho chuỗi suy luận ra kết quả đúng.","GRPO bỏ hẳn mạng Critic/Value khổng lồ của PPO bằng cách so điểm tương đối ngay trong nhóm các câu trả lời cho cùng một câu hỏi."],"quiz":{"q":"Điểm sáng kiến trúc giúp GRPO tiết kiệm gần một nửa VRAM so với thuật toán PPO truyền thống là gì?","options":["GRPO không cần cập nhật trọng số mô hình","GRPO lấy trung bình phần thưởng của nhóm câu trả lời cùng prompt làm chuẩn so sánh, bỏ hẳn mạng Critic riêng","GRPO chỉ huấn luyện trên câu trả lời dài đúng 1 dòng"],"answer":1,"explain":"Chuẩn luôn! PPO phải nuôi thêm 1 mạng Critic to ngang LLM để ước lượng baseline; GRPO tự tính baseline ngay từ nhóm rollouts."}},{"id":"step-5","num":5,"title":"RAG & Hybrid Search — Nối dữ liệu riêng để diệt ảo giác","trackerId":"1be5f595e9","problem":"LLM bị đóng băng kiến thức ở ngày cắt dữ liệu và không hề biết tài liệu nội bộ hay mã lỗi công ty bạn. Nhưng tại sao nhiều hệ thống RAG chỉ dùng tìm kiếm ngữ nghĩa (Vector) vẫn trả về sai tài liệu hoặc nhầm năm?","points":["Đừng Fine-tune để nhồi sự thật thay đổi liên tục — hãy dùng RAG để tìm đúng đoạn tài liệu liên quan rồi nhét vào prompt lúc hỏi.","Vector Search giỏi hiểu đồng nghĩa ('nghỉ ốm' ↔ 'chế độ bệnh') nhưng hay trượt với mã số chính xác như 'ERR_504'.","Hybrid Search (BM25 + Vector) kết hợp lọc cứng Metadata (year=2025) mới là công thức tìm kiếm sạch và chuẩn xác."],"quiz":{"q":"Khi người dùng hỏi 'Doanh thu quý 4 năm 2025 là bao nhiêu?' trong kho có báo cáo các năm 2023, 2024, 2025, cách nào chặn nhầm lẫn triệt để nhất?","options":["Tăng Temperature lên 1.5 cho model tự đoán","Trích xuất điều kiện lọc cứng Metadata (year = 2025) trước khi xếp hạng đoạn văn","Đổi mô hình embedding lớn hơn"],"answer":1,"explain":"Chính xác! Văn phong báo cáo năm 2023 và 2025 gần như giống hệt nhau về vector; chỉ có Metadata Filter mới lọc chuẩn tuyệt đối theo năm."}},{"id":"step-6","num":6,"title":"Coding Agent Harness — Vòng lặp 20 dòng, Sandbox & Auto-Compact 80%","trackerId":"6c91f9d625","problem":"Bản thân vòng lặp gọi LLM và tool của một Coding Agent chỉ dài khoảng 20 dòng code. Vậy thứ gì biến một script đơn giản thành trợ lý lập trình top đầu mà lại không phá hỏng máy tính hay tràn bộ nhớ hội thoại?","points":["Harness Engineering (tools, LSP diagnostics, sandbox, evals) quyết định hiệu năng thực tế chứ không chỉ riêng model.","Mọi lệnh shell nguy hiểm phải đi qua cổng xin phép (Permission Gate) và chạy bên trong Docker/Modal Sandbox cô lập.","Khi bộ nhớ hội thoại chạm ~80% giới hạn, hệ thống tự động nén các log tool cũ (Auto-Compact) để giữ chỗ cho suy luận tiếp theo."],"quiz":{"q":"Vì sao Coding Agent kích hoạt nén ngữ cảnh (Auto-Compact) ở mức ~80% Context Window thay vì đợi đầy 100%?","options":["Vì để dành chỗ chứa kết quả trả về của tool kế tiếp và tránh suy giảm trí thông minh ở vùng sát trần","Vì API không cho phép gửi quá 80% số token","Vì sau 80% thì mô hình tự động tắt"],"answer":0,"explain":"Chuẩn! Đụng trần 100% là kẹt cứng không chạy thêm được bước đọc file/test nào nữa, đồng thời LLM cũng dễ quên chi tiết ở vùng quá đầy."}},{"id":"step-7","num":7,"title":"Diffusion & Superposition SAE — Sinh ảnh từ nhiễu & Nội soi neuron","trackerId":"d42c209aaa","problem":"Hai câu hỏi tưởng ngược nhau: (1) Làm sao AI biến một màn hình toàn nhiễu hạt thành bức ảnh rõ nét? (2) Làm sao ta nhìn vào bên trong hàng tỷ tham số để biết neuron nào đang nghĩ về 'con mèo' hay 'mã độc'?","points":["Diffusion học cách bóc từng lớp nhiễu Gaussian nhỏ qua nhiều bước lặp (UNet + Scheduler), thay vì cố vẽ lại toàn bộ ảnh trong 1 phát.","Superposition giải thích vì sao 1 neuron lại sáng lên cho nhiều thứ không liên quan: mạng nhồi nhiều khái niệm thưa vào ít chiều hơn bằng các góc đa diện đều.","Sparse Autoencoder (SAE) chiếu ngược vector kích hoạt lên không gian thưa lớn hơn (phạt L1) để tách ra từng đặc trưng đơn nghĩa dễ hiểu."],"quiz":{"q":"Điều kiện cốt lõi của dữ liệu thế giới thật giúp mạng nơ-ron nhồi được nhiều hơn n đặc trưng vào không gian n chiều (Superposition) là gì?","options":["Mọi đặc trưng luôn xuất hiện đồng thời cùng một lúc","Tính thưa (Sparsity): tại một thời điểm cụ thể chỉ có rất ít đặc trưng thực sự xuất hiện cùng nhau","Mạng không sử dụng hàm kích hoạt phi tuyến"],"answer":1,"explain":"Đúng! Vì các khái niệm hiếm khi bật cùng lúc nên nhiễu chồng lấn giữa các hướng vector gần-trực-giao vẫn nằm trong mức chịu được."}}],"refs":[{"title":"Build a Large Language Model (LLM) From Scratch","author":"Sebastian Raschka — PyTorch, GPT-2 124M","url":"https://github.com/rasbt/LLMs-from-scratch","trackerId":"4d96c8b271"},{"title":"Build a Reasoning Model From Scratch","author":"Sebastian Raschka — Qwen3, RLVR & GRPO","url":"https://github.com/rasbt/reasoning-from-scratch","trackerId":"a013b74d46"},{"title":"Custom LLM Evaluation Harness From Scratch","author":"Vinod Chugani — Python, asyncio & LiteLLM","url":"https://machinelearningmastery.com/building-a-custom-llm-evaluation-harness-in-python-from-scratch/","trackerId":"d42c209aaa"},{"title":"RAG for Document Search From Scratch","author":"LangChain — 5 Notebooks, 18 Kỹ thuật","url":"https://github.com/langchain-ai/rag-from-scratch","trackerId":"ed1a57f1de"},{"title":"Building a Coding Agent From Scratch","author":"Decoding AI — Harness Engineering (8 bài, 6 video)","url":"https://github.com/decodingai-magazine/building-a-coding-agent-from-scratch-course","trackerId":"1be5f595e9"},{"title":"Diffusion Models for Image Generation","author":"Hugging Face Diffusion Course — Unit 1.3","url":"https://huggingface.co/learn/diffusion-course/en/unit1/3","trackerId":"6c91f9d625"},{"title":"Sparse Autoencoders & Superposition","author":"ARENA 1.5.4 — Mechanistic Interpretability (~1.9 GiB GPU)","url":"https://learn.arena.education/chapter1_transformer_interp/34_superposition/","trackerId":"9b07c0e694"}]}</script>
   <script>
     (() => {
       const THEME_KEY = "byox-color-scheme";
@@ -972,54 +1084,75 @@
       })();
 
       // ==========================================================
-      // LAB 2: Self-Attention + Causal Mask
+      // LAB 2: Self-Attention + Causal Mask (Scaled Dot-Product Q/K/V)
       // ==========================================================
       (() => {
         const box = document.getElementById("lab-step-2");
+        const DK = 4;
+        const SQRT_DK = Math.sqrt(DK); // 2
         const SENTS = [
           {
             label: "Con mèo ... vì nó mệt",
-            words: ["Con", "mèo", "ngồi", "trên", "thảm", "vì", "nó", "mệt"],
+            axes: ["Chủ thể", "Hành động", "Vị trí/Vật", "Trạng thái"],
             defaultFocus: 6,
-            weights: [
-              [1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00],
-              [0.32, 0.68, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00],
-              [0.12, 0.45, 0.43, 0.00, 0.00, 0.00, 0.00, 0.00],
-              [0.05, 0.10, 0.45, 0.40, 0.00, 0.00, 0.00, 0.00],
-              [0.05, 0.14, 0.25, 0.22, 0.34, 0.00, 0.00, 0.00],
-              [0.05, 0.12, 0.28, 0.08, 0.15, 0.32, 0.00, 0.00],
-              [0.14, 0.64, 0.05, 0.02, 0.06, 0.04, 0.05, 0.00],
-              [0.06, 0.24, 0.08, 0.02, 0.04, 0.12, 0.30, 0.14]
+            items: [
+              { w: "Con",  q: [1.2, 0.2, 0.1, 0.0], k: [1.4, 0.0, 0.2, 0.0], v: "mạo từ loài vật" },
+              { w: "mèo",  q: [1.6, 0.4, 0.2, 0.0], k: [2.4, 0.2, 0.1, 0.2], v: "chủ thể Con mèo" },
+              { w: "ngồi", q: [1.5, 1.4, 0.5, 0.0], k: [0.4, 1.8, 0.4, 0.2], v: "hành động ngồi" },
+              { w: "trên", q: [0.2, 1.4, 1.6, 0.0], k: [0.1, 0.6, 1.5, 0.0], v: "vị trí phía trên" },
+              { w: "thảm", q: [0.3, 0.8, 1.8, 0.0], k: [0.2, 0.4, 2.0, 0.1], v: "tấm thảm" },
+              { w: "vì",   q: [0.4, 1.2, 0.4, 1.5], k: [0.1, 0.5, 0.2, 1.4], v: "quan hệ nguyên nhân" },
+              { w: "nó",   q: [2.6, 0.2, 0.1, 0.2], k: [1.0, 0.0, 0.0, 0.4], v: "đại từ thay thế" },
+              { w: "mệt",  q: [1.4, 0.3, 0.0, 2.0], k: [0.2, 0.2, 0.0, 1.8], v: "trạng thái mệt mỏi" }
             ]
           },
           {
             label: "Ngân hàng bên bờ sông",
-            words: ["Ngân", "hàng", "bên", "bờ", "sông", "rất", "mát"],
-            defaultFocus: 1,
-            weights: [
-              [0.85, 0.15, 0.00, 0.00, 0.00, 0.00, 0.00],
-              [0.45, 0.35, 0.02, 0.04, 0.14, 0.00, 0.00],
-              [0.12, 0.32, 0.40, 0.10, 0.06, 0.00, 0.00],
-              [0.06, 0.14, 0.22, 0.42, 0.16, 0.00, 0.00],
-              [0.08, 0.22, 0.10, 0.28, 0.32, 0.00, 0.00],
-              [0.04, 0.12, 0.05, 0.08, 0.38, 0.33, 0.00],
-              [0.04, 0.14, 0.04, 0.10, 0.44, 0.10, 0.14]
+            axes: ["Thực thể NH", "Địa lý/Nước", "Tính chất", "Mức độ"],
+            defaultFocus: 4,
+            items: [
+              { w: "Ngân", q: [1.6, 0.2, 0.1, 0.0], k: [2.2, 0.2, 0.0, 0.0], v: "tiền tố Ngân" },
+              { w: "hàng", q: [2.0, 1.4, 0.2, 0.0], k: [2.1, 0.6, 0.1, 0.0], v: "thực thể Ngân hàng" },
+              { w: "bên",  q: [1.2, 1.4, 0.2, 0.0], k: [0.3, 1.4, 0.2, 0.0], v: "vị trí kế bên" },
+              { w: "bờ",   q: [0.6, 2.0, 0.2, 0.0], k: [0.2, 2.2, 0.1, 0.0], v: "bờ đất ven nước" },
+              { w: "sông", q: [0.8, 2.4, 0.2, 0.0], k: [0.3, 2.6, 0.2, 0.0], v: "dòng sông (thiên nhiên)" },
+              { w: "rất",  q: [0.2, 1.2, 1.6, 1.2], k: [0.0, 0.3, 1.2, 1.6], v: "mức độ mạnh" },
+              { w: "mát",  q: [0.4, 2.2, 1.0, 1.2], k: [0.1, 1.6, 1.8, 0.8], v: "cảm giác mát mẻ" }
             ]
           },
           {
             label: "Ngân hàng duyệt khoản vay",
-            words: ["Ngân", "hàng", "duyệt", "khoản", "vay", "nhanh"],
-            defaultFocus: 2,
-            weights: [
-              [0.88, 0.12, 0.00, 0.00, 0.00, 0.00],
-              [0.52, 0.48, 0.00, 0.00, 0.00, 0.00],
-              [0.18, 0.36, 0.26, 0.10, 0.10, 0.00],
-              [0.08, 0.24, 0.28, 0.40, 0.00, 0.00],
-              [0.10, 0.30, 0.20, 0.22, 0.18, 0.00],
-              [0.05, 0.12, 0.34, 0.12, 0.22, 0.15]
+            axes: ["Thực thể NH", "Hành động", "Tài chính", "Tốc độ"],
+            defaultFocus: 4,
+            items: [
+              { w: "Ngân",  q: [1.6, 0.2, 0.1, 0.0], k: [2.2, 0.1, 0.2, 0.0], v: "tiền tố Ngân" },
+              { w: "hàng",  q: [2.0, 0.8, 1.6, 0.0], k: [2.2, 0.2, 0.8, 0.0], v: "tổ chức Ngân hàng" },
+              { w: "duyệt", q: [1.6, 1.4, 1.6, 0.2], k: [0.4, 2.0, 0.8, 0.2], v: "phê duyệt hồ sơ" },
+              { w: "khoản", q: [0.6, 1.4, 2.0, 0.0], k: [0.2, 0.8, 2.2, 0.0], v: "số tiền/hạng mục" },
+              { w: "vay",   q: [1.0, 1.4, 2.4, 0.1], k: [0.4, 0.9, 2.5, 0.1], v: "giao dịch vay vốn" },
+              { w: "nhanh", q: [0.2, 2.0, 0.8, 1.6], k: [0.0, 0.6, 0.3, 2.0], v: "tốc độ xử lý" }
             ]
           }
         ];
+
+        function computeAttentionRow(items, rowIdx, causalOn) {
+          const qVec = items[rowIdx].q;
+          const rows = items.map((item, j) => {
+            const terms = qVec.map((qv, d) => qv * item.k[d]);
+            const dot = terms.reduce((a, b) => a + b, 0);
+            const scaled = dot / SQRT_DK;
+            const masked = causalOn && j > rowIdx;
+            const expVal = masked ? 0 : Math.exp(scaled);
+            return { j, w: item.w, k: item.k, v: item.v, terms, dot, scaled, masked, expVal, prob: 0 };
+          });
+          const sumExp = rows.reduce((a, r) => a + r.expVal, 0) || 1;
+          rows.forEach((r) => { r.prob = r.expVal / sumExp; });
+          return { qVec, sumExp, rows };
+        }
+
+        function fmtVec(vec) {
+          return "[" + vec.map((x) => x.toFixed(1)).join(", ") + "]";
+        }
 
         box.innerHTML = `
           <div class="lab-header">
@@ -1028,6 +1161,27 @@
               <button type="button" id="causal-toggle" class="btn-chip" aria-pressed="true">Causal Mask: BẬT (Che tương lai)</button>
             </div>
           </div>
+          <details class="theory-det" open>
+            <summary class="theory-sum">
+              <span>Lý thuyết cốt lõi: Mấy con số % và ô vuông này từ đâu chui ra?</span>
+              <span style="font-size:0.75rem;color:var(--muted);font-weight:500;">Scaled Dot-Product Attention</span>
+            </summary>
+            <div class="theory-body">
+              <div class="formula-pill">Attention(Q, K, V) = softmax( (Q · Kᵀ) / √d_k + M ) · V</div>
+              <div class="qkv-grid">
+                <div class="qkv-card"><strong>Q (Query — Câu hỏi):</strong> <code>X · W_Q</code><br>Từ đang đứng nói: <em>"Tôi đang tìm ngữ cảnh gì?"</em></div>
+                <div class="qkv-card"><strong>K (Key — Nhãn từ):</strong> <code>X · W_K</code><br>Mỗi từ giơ biển hiệu: <em>"Tôi mang thông tin loại này!"</em></div>
+                <div class="qkv-card"><strong>V (Value — Nội dung):</strong> <code>X · W_V</code><br>Hàm lượng nghĩa thật sẽ đem trộn theo tỷ lệ <code>%</code>.</div>
+              </div>
+              <ol class="math-steps">
+                <li><strong>Nhân chập (Dot Product) Q · Kⱼ:</strong> Nhân từng chiều rồi cộng lại. <code>Q</code> và <code>K</code> cùng hướng thì điểm thô càng cao.</li>
+                <li><strong>Chia √d_k (= √4 = 2):</strong> Kìm điểm thô không phình quá lớn ở vector nhiều chiều, tránh Softmax dồn cực đoan 100%/0% làm tắt gradient khi học.</li>
+                <li><strong>Cộng mặt nạ M (Causal Mask):</strong> Từ đứng sau (<code>j &gt; i</code>) bị cộng <code>−∞</code>; tắt Mask thì mọi từ đều được chấm điểm hai chiều.</li>
+                <li><strong>Softmax:</strong> Tính <code>e^score</code> cho từng từ rồi chia tổng <code>Σ e^score</code> ⇒ ra <code>%</code> cộng lại đúng 100% (vì <code>e^(−∞) = 0</code>).</li>
+                <li><strong>Trộn Value:</strong> Lấy <code>Σ (% × Vⱼ)</code> tạo vector đầu ra mới giàu ngữ cảnh cho từ đang xét.</li>
+              </ol>
+            </div>
+          </details>
           <div class="lab-controls" id="sent-presets"></div>
           <div class="word-chips" id="word-chips"></div>
           <div class="split-2">
@@ -1036,10 +1190,11 @@
               <div class="attn-bars" id="attn-bars"></div>
             </div>
             <div class="svg-panel">
-              <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.35rem;">Ma trận chú ý N×N (Hàng = từ đang hỏi, Cột = từ trả lời):</div>
+              <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.35rem;">Ma trận chú ý N×N (Hàng = từ đang hỏi Q, Cột = từ trả lời K):</div>
               <div class="heatmap-grid" id="attn-heatmap"></div>
             </div>
           </div>
+          <div class="calc-wrap" id="attn-calc"></div>
         `;
 
         let sentIdx = 0;
@@ -1072,41 +1227,35 @@
 
         function renderAttn() {
           const s = SENTS[sentIdx];
-          const n = s.words.length;
+          const items = s.items;
+          const n = items.length;
           const chips = box.querySelector("#word-chips");
           chips.innerHTML = "";
-          s.words.forEach((w, idx) => {
+          items.forEach((item, idx) => {
             const b = document.createElement("button");
             b.type = "button";
             b.className = "word-btn";
-            b.textContent = w;
+            b.textContent = item.w;
             b.setAttribute("aria-pressed", String(idx === focusWord));
             b.addEventListener("click", () => { focusWord = idx; renderAttn(); });
             chips.appendChild(b);
           });
 
-          // Compute row weights (if causalOn, zero out j > focusWord and renormalize)
-          const rawRow = s.words.map((_, j) => {
-            if (causalOn && j > focusWord) return 0;
-            if (!causalOn && j > focusWord) return Math.max(0.08, s.weights[j]?.[focusWord] || 0.18);
-            return Math.max(0.03, s.weights[focusWord]?.[j] || 0.05);
-          });
-          const sum = rawRow.reduce((a, b) => a + b, 0) || 1;
-          const normRow = rawRow.map((v) => v / sum);
+          const allRows = items.map((_, i) => computeAttentionRow(items, i, causalOn));
+          const active = allRows[focusWord];
 
           box.querySelector("#attn-bar-title").textContent =
-            `Từ "${s.words[focusWord]}" đang dồn chú ý vào:`;
+            `Từ "${items[focusWord].w}" đang dồn chú ý vào:`;
           const bars = box.querySelector("#attn-bars");
           bars.innerHTML = "";
-          s.words.forEach((w, j) => {
-            const isMasked = causalOn && j > focusWord;
-            const pct = Math.round(normRow[j] * 100);
+          active.rows.forEach((r, j) => {
+            const pct = Math.round(r.prob * 100);
             const row = document.createElement("div");
-            row.className = isMasked ? "bar-row is-masked" : "bar-row";
+            row.className = r.masked ? "bar-row is-masked" : "bar-row";
             row.innerHTML = `<span class="w-lbl"></span><div class="bar-track"><div class="bar-fill"></div></div><span class="mono w-pct"></span>`;
-            row.querySelector(".w-lbl").textContent = `${w}${j === focusWord ? " (self)" : ""}`;
+            row.querySelector(".w-lbl").textContent = `${r.w}${j === focusWord ? " (self)" : ""}`;
             row.querySelector(".bar-fill").style.width = `${pct}%`;
-            row.querySelector(".w-pct").textContent = isMasked ? "−∞ (0%)" : `${pct}%`;
+            row.querySelector(".w-pct").textContent = r.masked ? "−∞ (0%)" : `${pct}%`;
             bars.appendChild(row);
           });
 
@@ -1117,21 +1266,92 @@
             for (let j = 0; j < n; j++) {
               const cell = document.createElement("div");
               cell.className = "hm-cell mono";
-              const masked = causalOn && j > i;
-              const val = masked ? 0 : (s.weights[i]?.[j] || (j <= i ? 0.1 : 0.22));
-              if (masked) {
+              const r = allRows[i].rows[j];
+              cell.title = `Hỏi "${items[i].w}" -> "${items[j].w}": ${r.masked ? "Che (-∞)" : Math.round(r.prob * 100) + "%"}`;
+              if (r.masked) {
                 cell.style.background = isDark() ? "#090e14" : "#cbd5e1";
                 cell.style.color = "var(--muted)";
                 cell.textContent = "×";
               } else {
-                const alpha = Math.min(0.92, 0.1 + val * 0.9);
+                const alpha = Math.min(0.92, 0.1 + r.prob * 0.9);
                 cell.style.background = `rgba(16, 185, 129, ${alpha.toFixed(2)})`;
-                cell.textContent = Math.round(val * 100);
+                cell.textContent = Math.round(r.prob * 100);
               }
               if (i === focusWord) cell.style.outline = "1.5px solid var(--blue)";
+              cell.addEventListener("click", () => { focusWord = i; renderAttn(); });
               hm.appendChild(cell);
             }
           }
+
+          // Live step-by-step math table for focusWord
+          const visibleRows = active.rows.filter((r) => !r.masked);
+          const topRow = visibleRows.reduce((best, r) => (r.prob > best.prob ? r : best), visibleRows[0]);
+          const topSorted = [...visibleRows].sort((a, b) => b.prob - a.prob).slice(0, 3);
+
+          const calcDiv = box.querySelector("#attn-calc");
+          calcDiv.innerHTML = `
+            <div class="calc-head">
+              <div>
+                <strong>Mổ xẻ công thức ra số cho từ "${items[focusWord].w}":</strong>
+                <span class="mono" style="margin-left:0.35rem;color:var(--blue);">Q = ${fmtVec(active.qVec)}</span>
+              </div>
+              <div style="color:var(--muted);">4 chiều (${s.axes.join(" · ")}) ⇒ d_k = ${DK}, √d_k = ${SQRT_DK}</div>
+            </div>
+            <table class="calc-table">
+              <thead>
+                <tr>
+                  <th>Từ j</th>
+                  <th>Vector Key Kⱼ</th>
+                  <th>1. Q · Kⱼ</th>
+                  <th>2. ÷ √4 (= /2)</th>
+                  <th>3. Mask M</th>
+                  <th>4. e^score</th>
+                  <th>5. Softmax (%)</th>
+                </tr>
+              </thead>
+              <tbody id="calc-tbody"></tbody>
+            </table>
+            <div class="blend-box" id="calc-blend"></div>
+          `;
+
+          const tbody = calcDiv.querySelector("#calc-tbody");
+          active.rows.forEach((r) => {
+            const tr = document.createElement("tr");
+            if (r.masked) tr.className = "is-masked";
+            else if (r.j === topRow.j) tr.className = "is-top";
+            const pctStr = r.masked ? "0%" : `${Math.round(r.prob * 100)}% (${(r.prob * 100).toFixed(1)}%)`;
+            tr.innerHTML = `
+              <td></td>
+              <td class="mono"></td>
+              <td class="mono"></td>
+              <td class="mono"></td>
+              <td class="mono"></td>
+              <td class="mono"></td>
+              <td class="mono"></td>
+            `;
+            const tds = tr.querySelectorAll("td");
+            tds[0].textContent = `${r.w}${r.j === focusWord ? " (self)" : ""}`;
+            tds[1].textContent = fmtVec(r.k);
+            tds[2].textContent = r.dot.toFixed(2);
+            tds[3].textContent = r.scaled.toFixed(2);
+            tds[4].textContent = r.masked ? "−∞" : "0";
+            tds[5].textContent = r.masked ? "e^(−∞) = 0" : r.expVal.toFixed(2);
+            tds[6].textContent = pctStr;
+            tbody.appendChild(tr);
+          });
+
+          const multExpr = active.qVec
+            .map((qv, d) => `(${qv.toFixed(1)}×${topRow.k[d].toFixed(1)})`)
+            .join(" + ");
+          const blendSummary = topSorted
+            .map((r) => `${Math.round(r.prob * 100)}% [${r.w}: "${r.v}"]`)
+            .join(" + ");
+
+          const blendDiv = calcDiv.querySelector("#calc-blend");
+          blendDiv.innerHTML = `
+            <div><strong>Ví dụ nhân hàng cao nhất ("${items[focusWord].w}" × "${topRow.w}"):</strong> <span class="mono">${multExpr} = ${topRow.dot.toFixed(2)}</span> → chia 2 = <span class="mono">${topRow.scaled.toFixed(2)}</span> → <span class="mono">e^${topRow.scaled.toFixed(2)} / ${active.sumExp.toFixed(2)} = ${(topRow.prob * 100).toFixed(1)}%</span></div>
+            <div><strong>Bước 5 — Trộn đầu ra:</strong> Output("${items[focusWord].w}") ≈ <span class="mono">${blendSummary}</span> …</div>
+          `;
         }
         window.__refreshAttn = renderAttn;
         renderAttn();
