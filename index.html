@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("byox-color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>Build Your Own X — Theo Dõi Tiến Độ</title>
+  <style>
+    :root {
+      --bg-light: #f8fafc;
+      --bg-dark: #0b1117;
+      --surface-light: #ffffff;
+      --surface-dark: #131b24;
+      --surface-alt-light: #f1f5f9;
+      --surface-alt-dark: #192430;
+      --border-light: #dce3ec;
+      --border-dark: #263445;
+      --text-light: #0f172a;
+      --text-dark: #e6edf3;
+      --muted-light: #475569;
+      --muted-dark: #94a3b8;
+      --brand-light: #047857;
+      --brand-dark: #34d399;
+      --brand-contrast-light: #ffffff;
+      --brand-contrast-dark: #052e23;
+      --brand-soft-light: #ecfdf5;
+      --brand-soft-dark: #0c2b22;
+      --doing-light: #b45309;
+      --doing-dark: #fbbf24;
+      --doing-soft-light: #fef3c7;
+      --doing-soft-dark: #2c2108;
+      --danger-light: #b91c1c;
+      --danger-dark: #f87171;
+      --hover-light: #eef2f6;
+      --hover-dark: #1d2936;
+      --scroll-track-light: #e2e8f0;
+      --scroll-track-dark: #151e28;
+      --scroll-thumb-light: #64748b;
+      --scroll-thumb-dark: #475569;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --border: var(--border-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --brand: var(--brand-light);
+      --brand-contrast: var(--brand-contrast-light);
+      --brand-soft: var(--brand-soft-light);
+      --doing: var(--doing-light);
+      --doing-soft: var(--doing-soft-light);
+      --danger: var(--danger-light);
+      --color-hover: var(--hover-light);
+      --scrollbar-track: var(--scroll-track-light);
+      --scrollbar-thumb: var(--scroll-thumb-light);
+
+      color-scheme: light dark;
+      accent-color: var(--brand);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-alt: var(--surface-alt-dark);
+        --border: var(--border-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --brand: var(--brand-dark);
+        --brand-contrast: var(--brand-contrast-dark);
+        --brand-soft: var(--brand-soft-dark);
+        --doing: var(--doing-dark);
+        --doing-soft: var(--doing-soft-dark);
+        --danger: var(--danger-dark);
+        --color-hover: var(--hover-dark);
+        --scrollbar-track: var(--scroll-track-dark);
+        --scrollbar-thumb: var(--scroll-thumb-dark);
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --surface-alt: var(--surface-alt-dark);
+      --border: var(--border-dark);
+      --text: var(--text-dark);
+      --muted: var(--muted-dark);
+      --brand: var(--brand-dark);
+      --brand-contrast: var(--brand-contrast-dark);
+      --brand-soft: var(--brand-soft-dark);
+      --doing: var(--doing-dark);
+      --doing-soft: var(--doing-soft-dark);
+      --danger: var(--danger-dark);
+      --color-hover: var(--hover-dark);
+      --scrollbar-track: var(--scroll-track-dark);
+      --scrollbar-thumb: var(--scroll-thumb-dark);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --border: var(--border-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --brand: var(--brand-light);
+      --brand-contrast: var(--brand-contrast-light);
+      --brand-soft: var(--brand-soft-light);
+      --doing: var(--doing-light);
+      --doing-soft: var(--doing-soft-light);
+      --danger: var(--danger-light);
+      --color-hover: var(--hover-light);
+      --scrollbar-track: var(--scroll-track-light);
+      --scrollbar-thumb: var(--scroll-thumb-light);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --brand: light-dark(var(--brand-light), var(--brand-dark));
+        --brand-contrast: light-dark(var(--brand-contrast-light), var(--brand-contrast-dark));
+        --brand-soft: light-dark(var(--brand-soft-light), var(--brand-soft-dark));
+        --doing: light-dark(var(--doing-light), var(--doing-dark));
+        --doing-soft: light-dark(var(--doing-soft-light), var(--doing-soft-dark));
+        --danger: light-dark(var(--danger-light), var(--danger-dark));
+        --color-hover: light-dark(var(--hover-light), var(--hover-dark));
+        --scrollbar-track: light-dark(var(--scroll-track-light), var(--scroll-track-dark));
+        --scrollbar-thumb: light-dark(var(--scroll-thumb-light), var(--scroll-thumb-dark));
+      }
+    }
+
+    @supports not (scrollbar-color: auto) {
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+      ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    /* Header & Dashboard */
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .topbar-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem 1rem;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      margin: 0.25rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    button, .btn-link {
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+
+    button:hover, .btn-link:hover {
+      background: var(--color-hover);
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, a:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-contrast);
+      border-color: transparent;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      background: var(--brand);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+    }
+
+    /* Two-state theme toggle */
+    .theme-toggle .theme-to-light { display: none; }
+    .theme-toggle .theme-to-dark { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .theme-to-dark { display: none; }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .theme-to-light { display: inline-flex; align-items: center; gap: 0.35rem; }
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .theme-to-dark { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .theme-to-light { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .stat-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+      display: block;
+    }
+
+    .overall-progress-wrap {
+      margin-top: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    progress {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    @supports not (accent-color: auto) {
+      progress {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        border: none;
+        background: var(--border);
+      }
+      progress::-webkit-progress-bar { background: var(--border); border-radius: 999px; }
+      progress::-webkit-progress-value { background: var(--brand); border-radius: 999px; }
+      progress::-moz-progress-bar { background: var(--brand); border-radius: 999px; }
+
+      .tut-check-wrap input[type="checkbox"] {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+      .tut-check-wrap .check-box {
+        display: inline-grid;
+        place-items: center;
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--muted);
+        border-radius: 4px;
+        background: var(--surface);
+      }
+      .tut-check-wrap input:checked + .check-box {
+        background: var(--brand);
+        border-color: var(--brand);
+      }
+      .tut-check-wrap input:checked + .check-box::after {
+        content: "✓";
+        color: var(--brand-contrast);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .tut-check-wrap input:focus-visible + .check-box {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1080px) {
+      .workspace {
+        grid-template-columns: 270px 1fr;
+      }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+    }
+
+    @media (min-width: 1080px) {
+      .sidebar {
+        position: sticky;
+        top: 1rem;
+        max-height: calc(100dvh - 2rem);
+        overflow-y: auto;
+      }
+    }
+
+    .sidebar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      gap: 0.5rem;
+    }
+
+    .sidebar-title {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .sidebar-clear {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+    }
+
+    .mobile-cat-jump {
+      width: 100%;
+      padding: 0.45rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .cat-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    @media (min-width: 1080px) {
+      .mobile-cat-jump { display: none; }
+      .cat-nav-list { display: flex; }
+    }
+
+    .cat-nav-btn {
+      width: 100%;
+      justify-content: space-between;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.35rem 0.5rem;
+      font-size: 0.82rem;
+      text-align: left;
+      border-radius: 6px;
+    }
+
+    .cat-nav-btn:hover {
+      background: var(--color-hover);
+    }
+
+    .cat-nav-btn.is-active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    .cat-nav-btn.is-complete .cat-nav-count {
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .cat-nav-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cat-nav-count {
+      font-size: 0.75rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 0.48rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+    }
+
+    .filter-select {
+      padding: 0.48rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.85rem;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      flex: 1 1 auto;
+    }
+
+    .pill-btn {
+      font-size: 0.8rem;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--brand);
+      color: var(--brand-contrast);
+      border-color: transparent;
+    }
+
+    .match-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    [command="--toggle-all"][aria-expanded="true"] .expand,
+    [command="--toggle-all"][aria-expanded="false"] .collapse {
+      display: none;
+    }
+
+    /* Accordions */
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .accordion-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.25rem;
+      gap: 0.5rem;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .cat-details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .cat-details.deferred-cat {
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 62px;
+    }
+
+    .cat-details[hidden] {
+      display: none;
+    }
+
+    .cat-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.78rem 1rem;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 600;
+    }
+
+    .cat-summary::-webkit-details-marker { display: none; }
+
+    .cat-summary:hover {
+      background: var(--color-hover);
+    }
+
+    .cat-summary::before {
+      content: "";
+      inline-size: 1rem;
+      block-size: 1rem;
+      flex-shrink: 0;
+      background-color: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='black'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='black'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+
+    .cat-details[open] > .cat-summary::before {
+      rotate: 0deg;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .cat-summary::before {
+        transition: rotate 0.2s ease;
+      }
+      .cat-details::details-content {
+        transition: block-size, content-visibility, display;
+        transition-duration: 0.26s;
+        transition-timing-function: ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+
+    .cat-details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    .cat-details:not([open])::details-content {
+      block-size: 0;
+    }
+
+    .cat-name {
+      font-size: 0.98rem;
+      margin-right: auto;
+    }
+
+    .cat-progress-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .cat-mini-bar {
+      width: 84px;
+      height: 7px;
+      display: none;
+    }
+
+    @media (min-width: 600px) {
+      .cat-mini-bar { display: block; }
+    }
+
+    .cat-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .cat-details.is-cat-done .cat-count {
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .cat-body {
+      border-top: 1px solid var(--border);
+      padding: 0.65rem 1rem 0.9rem;
+    }
+
+    .cat-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .cat-action-btns {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .cat-action-btns button, .cat-action-btns .btn-link {
+      font-size: 0.78rem;
+      padding: 0.28rem 0.55rem;
+    }
+
+    .cat-tagline-bar {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--brand);
+      border-radius: 0 8px 8px 0;
+      padding: 0.5rem 0.75rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .concept-pill {
+      font-size: 0.74rem;
+      padding: 0.14rem 0.45rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+
+    .concept-pill.is-mastered {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .domain-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tut-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .tut-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .tut-item[hidden] {
+      display: none;
+    }
+
+    .tut-item.status-done {
+      background: var(--brand-soft);
+      border-color: color-mix(in srgb, var(--brand) 38%, var(--border));
+    }
+
+    .tut-item.status-doing {
+      background: var(--doing-soft);
+      border-color: color-mix(in srgb, var(--doing) 42%, var(--border));
+    }
+
+    .tut-check-wrap {
+      display: inline-flex;
+      align-items: center;
+      padding-top: 0.15rem;
+      cursor: pointer;
+    }
+
+    .tut-check {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .tut-main {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .tut-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .tut-link {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+
+    .tut-link:hover {
+      text-decoration: underline;
+      color: var(--brand);
+    }
+
+    .tut-item.status-done .tut-link {
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+
+    .badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.3rem;
+    }
+
+    .lang-pill {
+      font-size: 0.72rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .tag-badge {
+      font-size: 0.72rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: transparent;
+      text-transform: uppercase;
+    }
+
+    .tut-note-preview {
+      margin-top: 0.35rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .tut-repo-link {
+      color: var(--brand);
+      font-size: 0.78rem;
+      text-decoration: none;
+    }
+    .tut-repo-link:hover { text-decoration: underline; }
+
+    .tut-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .btn-doing, .btn-note {
+      font-size: 0.76rem;
+      padding: 0.25rem 0.5rem;
+      background: var(--surface);
+    }
+
+    .btn-doing[aria-pressed="true"] {
+      background: var(--doing);
+      color: #111827;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .btn-note.has-note {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 2rem 1rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Dialogs */
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 1.25rem;
+      width: min(92vw, 520px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.62);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    dialog h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.1rem;
+    }
+
+    .dialog-sub {
+      margin: 0 0 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .field input, .field select, .field textarea {
+      padding: 0.5rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.6rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-head">
+        <div>
+          <h1 class="brand-title">Build Your Own X — Tiến Độ Học Tập</h1>
+          <p class="brand-sub">“What I cannot create, I do not understand.” — Theo dõi 31 chủ đề &amp; 383 dự án từ <span class="mono">build-your-own-x</span></p>
+        </div>
+        <div class="header-actions">
+          <a class="btn-link btn-primary" href="./mindmap.html">Học qua Sơ đồ tư duy →</a>
+          <a class="btn-link" href="./topic.html">Sổ tay 31 chủ đề</a>
+          <a class="btn-link" href="./AIModel.html">Giáo trình AI Model</a>
+          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Đổi giao diện sáng tối">
+            <span class="theme-to-dark">☾ Giao diện tối</span>
+            <span class="theme-to-light">☀ Giao diện sáng</span>
+          </button>
+          <button type="button" id="export-btn">Xuất JSON</button>
+          <button type="button" id="import-btn">Nhập JSON</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden>
+          <button type="button" id="reset-btn" class="btn-danger" command="show-modal" commandfor="reset-dialog">Đặt lại</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" aria-label="Thống kê tổng quan">
+        <div class="stat-card">
+          <span class="stat-label">Kiến thức đã hiểu</span>
+          <span class="stat-val mono" id="stat-concepts">0 / 155 trụ cột</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Tài liệu đã xong</span>
+          <span class="stat-val mono" id="stat-done">0 / 383 (0%)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">AI Model chuyên sâu</span>
+          <span class="stat-val mono" id="stat-aimodel">0 / 43 bài</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Chủ đề hoàn thành</span>
+          <span class="stat-val mono" id="stat-cats">0 / 31</span>
+        </div>
+      </div>
+
+      <div class="overall-progress-wrap">
+        <progress id="overall-progress" max="383" value="0" aria-label="Tiến độ tổng thể"></progress>
+        <span class="mono" id="overall-pct">0.0%</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Danh mục chủ đề">
+        <div class="sidebar-head">
+          <h2 class="sidebar-title">Chủ đề (31)</h2>
+          <button type="button" id="clear-cat-filter" class="sidebar-clear" hidden>Tất cả</button>
+        </div>
+        <select id="mobile-cat-jump" class="mobile-cat-jump" aria-label="Lọc nhanh theo chủ đề">
+          <option value="">Tất cả 31 chủ đề</option>
+        </select>
+        <ul class="cat-nav-list" id="cat-nav-list"></ul>
+      </aside>
+
+      <main>
+        <div class="toolbar" role="search" aria-label="Tìm kiếm và lọc bài học">
+          <div class="toolbar-row">
+            <input type="search" id="search-input" class="search-input" placeholder="Tìm theo tên bài, ngôn ngữ, chủ đề hoặc ghi chú... (phím /)" aria-label="Tìm kiếm bài học">
+            <select id="lang-filter" class="filter-select" aria-label="Lọc theo ngôn ngữ">
+              <option value="">Tất cả ngôn ngữ</option>
+            </select>
+            <select id="tag-filter" class="filter-select" aria-label="Lọc theo định dạng">
+              <option value="">Tất cả định dạng</option>
+              <option value="article">Bài viết / Sách</option>
+              <option value="video">Video</option>
+              <option value="pdf">PDF</option>
+            </select>
+          </div>
+          <div class="toolbar-row">
+            <div class="domain-pills" id="domain-pills" role="group" aria-label="Lọc theo lĩnh vực">
+              <button type="button" class="pill-btn domain-pill" data-domain="" aria-pressed="true">Tất cả lĩnh vực</button>
+            </div>
+          </div>
+          <div class="toolbar-row">
+            <div class="status-pills" role="group" aria-label="Lọc theo trạng thái">
+              <button type="button" class="pill-btn status-pill" data-status="" aria-pressed="true">Tất cả</button>
+              <button type="button" class="pill-btn status-pill" data-status="todo" aria-pressed="false">Chưa học</button>
+              <button type="button" class="pill-btn status-pill" data-status="doing" aria-pressed="false">Đang làm</button>
+              <button type="button" class="pill-btn status-pill" data-status="done" aria-pressed="false">Đã xong</button>
+              <button type="button" class="pill-btn status-pill" data-status="noted" aria-pressed="false">Có ghi chú</button>
+            </div>
+            <span class="match-meta mono" id="match-count">Hiển thị 383 / 383</span>
+          </div>
+        </div>
+
+        <section id="categories-accordion" class="accordion" aria-labelledby="tutorials-heading">
+          <div class="accordion-header-row">
+            <h2 id="tutorials-heading" class="section-heading">Danh sách kiến thức</h2>
+            <button type="button" id="toggle-all-btn" commandfor="categories-accordion" command="--toggle-all" aria-expanded="false">
+              <span class="expand">Mở tất cả</span>
+              <span class="collapse">Thu gọn tất cả</span>
+            </button>
+          </div>
+          <div id="categories-container" class="accordion"></div>
+          <div id="empty-state" class="empty-state" hidden>
+            <p>Không có bài hướng dẫn nào khớp bộ lọc hiện tại.</p>
+            <button type="button" id="reset-filters-btn">Xóa toàn bộ bộ lọc</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="note-dialog" closedby="any" aria-labelledby="note-dialog-title">
+    <h1 id="note-dialog-title">Ghi chú &amp; Repo cá nhân</h1>
+    <p class="dialog-sub" id="note-item-title"></p>
+    <form method="dialog" id="note-form">
+      <div class="field">
+        <label for="note-status">Trạng thái</label>
+        <select id="note-status" autofocus>
+          <option value="todo">Chưa học</option>
+          <option value="doing">Đang làm</option>
+          <option value="done">Đã xong</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="note-repo">Link GitHub / Repo tự code (tùy chọn)</label>
+        <input type="url" id="note-repo" placeholder="https://github.com/HTL2910/...">
+      </div>
+      <div class="field">
+        <label for="note-text">Ghi chú học tập</label>
+        <textarea id="note-text" rows="4" placeholder="Ghi lại ý tưởng, bug gặp phải, hoặc điểm dừng lần trước..."></textarea>
+      </div>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel">Hủy</button>
+        <button type="submit" value="save" class="btn-primary">Lưu lại</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="reset-dialog" closedby="any" aria-labelledby="reset-dialog-title">
+    <h1 id="reset-dialog-title">Xóa toàn bộ tiến độ?</h1>
+    <p class="dialog-sub">Toàn bộ đánh dấu hoàn thành, trạng thái đang làm, ghi chú và link repo sẽ bị xóa khỏi trình duyệt này. Nên xuất JSON trước khi xóa.</p>
+    <form method="dialog">
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" autofocus>Hủy</button>
+        <button type="submit" value="confirm" class="btn-danger">Xóa toàn bộ</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script id="byox-data" type="application/json">{"domains":[{"id":"ai-ml","name":"AI, ML & Thị giác"},{"id":"systems","name":"Hệ thống, OS & Phần cứng"},{"id":"data","name":"Dữ liệu, Tìm kiếm & Phân tán"},{"id":"net-web","name":"Mạng, Web & Giao diện"},{"id":"lang","name":"Ngôn ngữ & Trình biên dịch"},{"id":"graphics","name":"Đồ họa, Game & Mô phỏng"},{"id":"tools","name":"Công cụ & Hệ thống bổ trợ"}],"categories":[{"name":"3D Renderer","slug":"3d-renderer","readmeAnchor":"build-your-own-3d-renderer","items":[{"id":"1d1966bb5d","title":"Introduction to Ray Tracing: a Simple Method for Creating 3D Images","url":"https://www.scratchapixel.com/lessons/3d-basic-rendering/introduction-to-ray-tracing/how-does-it-work","langRaw":"C++","langs":["C++"],"tag":""},{"id":"47a781d186","title":"How OpenGL works: software rendering in 500 lines of code","url":"https://github.com/ssloy/tinyrenderer/wiki","langRaw":"C++","langs":["C++"],"tag":""},{"id":"948d7e6b2d","title":"Raycasting engine of Wolfenstein 3D","url":"http://lodev.org/cgtutor/raycasting.html","langRaw":"C++","langs":["C++"],"tag":""},{"id":"943cb93c0e","title":"Physically Based Rendering:From Theory To Implementation","url":"https://www.pbr-book.org/","langRaw":"C++","langs":["C++"],"tag":""},{"id":"679209787e","title":"Ray Tracing in One Weekend","url":"https://raytracing.github.io/books/RayTracingInOneWeekend.html","langRaw":"C++","langs":["C++"],"tag":""},{"id":"79becb55a0","title":"Rasterization: a Practical Implementation","url":"https://www.scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation/overview-rasterization-algorithm","langRaw":"C++","langs":["C++"],"tag":""},{"id":"5ec98a7e4a","title":"Code-It-Yourself! 3D Graphics Engine Part #1 - Triangles & Projection","url":"https://www.youtube.com/watch?v=ih20l3pJoeU","langRaw":"C++","langs":["C++"],"tag":"video"},{"id":"e6404b1b78","title":"Learning how to write a 3D soft engine from scratch in C#, TypeScript or JavaScript","url":"https://www.davrous.com/2013/06/13/tutorial-series-learning-how-to-write-a-3d-soft-engine-from-scratch-in-c-typescript-or-javascript/","langRaw":"C# / TypeScript / JavaScript","langs":["C#","TypeScript","JavaScript"],"tag":""},{"id":"b01eee547c","title":"Build your own 3D renderer","url":"https://avik-das.github.io/build-your-own-raytracer/","langRaw":"Java / JavaScript","langs":["Java","JavaScript"],"tag":""},{"id":"03abb4d904","title":"How to create your own simple 3D render engine in pure Java","url":"http://blog.rogach.org/2015/08/how-to-create-your-own-simple-3d-render.html","langRaw":"Java","langs":["Java"],"tag":""},{"id":"8bf59bfe8f","title":"Computer Graphics from scratch","url":"https://www.gabrielgambetta.com/computer-graphics-from-scratch/00-introduction.html","langRaw":"JavaScript / Pseudocode","langs":["JavaScript","Pseudocode"],"tag":""},{"id":"fdfe0332c0","title":"A 3D Modeller","url":"http://aosabook.org/en/500L/a-3d-modeller.html","langRaw":"Python","langs":["Python"],"tag":""}],"domain":"graphics","domainName":"Đồ họa, Game & Mô phỏng","tagline":"Hai trường phái đồ họa 3D: Rasterization (OpenGL) vs Ray Tracing, kèm không gian ma trận MVP & Z-Buffer.","pillarIds":["3d-p1","3d-p2","3d-p3","3d-p4","3d-p5"]},{"name":"AI Model","slug":"ai-model","readmeAnchor":"build-your-own-ai-model","items":[{"id":"4d96c8b271","title":"A Large Language Model (LLM)","url":"https://github.com/rasbt/LLMs-from-scratch","langRaw":"Python","langs":["Python"],"tag":""},{"id":"a013b74d46","title":"A Reasoning Model (LLM with inference-time scaling, GRPO and distillation)","url":"https://github.com/rasbt/reasoning-from-scratch","langRaw":"Python","langs":["Python"],"tag":""},{"id":"6c91f9d625","title":"Diffusion Models for Image Generation","url":"https://huggingface.co/learn/diffusion-course/en/unit1/3","langRaw":"Python","langs":["Python"],"tag":""},{"id":"d42c209aaa","title":"An LLM Evaluation Harness (test cases, runner, rule-based and LLM judges)","url":"https://machinelearningmastery.com/building-a-custom-llm-evaluation-harness-in-python-from-scratch/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"ed1a57f1de","title":"RAG for Document Search","url":"https://github.com/langchain-ai/rag-from-scratch","langRaw":"Python","langs":["Python"],"tag":""},{"id":"1be5f595e9","title":"Building a Coding Agent From Scratch","url":"https://github.com/decodingai-magazine/building-a-coding-agent-from-scratch-course","langRaw":"Python","langs":["Python"],"tag":""},{"id":"9b07c0e694","title":"Sparse Autoencoders (toy models of superposition, then train your own SAE)","url":"https://learn.arena.education/chapter1_transformer_interp/34_superposition/","langRaw":"Python","langs":["Python"],"tag":""}],"domain":"ai-ml","domainName":"AI, ML & Thị giác","tagline":"Từ Transformer & Attention đến Reasoning (GRPO), RAG, Coding Agent, Diffusion và SAE.","pillarIds":["ai-p1","ai-p2","ai-p3","ai-p4","ai-p5"]},{"name":"Augmented Reality","slug":"augmented-reality","readmeAnchor":"build-your-own-augmented-reality","items":[{"id":"8e64d825a2","title":"How To: Augmented Reality App Tutorial for Beginners with Vuforia and Unity 3D","url":"https://www.youtube.com/watch?v=uXNjNcqW4kY","langRaw":"C#","langs":["C#"],"tag":"video"},{"id":"514da206eb","title":"How To Unity ARCore","url":"https://www.youtube.com/playlist?list=PLKIKuXdn4ZMjuUAtdQfK1vwTZPQn_rgSv","langRaw":"C#","langs":["C#"],"tag":"video"},{"id":"a9efb90c37","title":"AR Portal Tutorial with Unity","url":"https://www.youtube.com/playlist?list=PLPCqNOwwN794Gz5fzUSi1p4OqLU0HTmvn","langRaw":"C#","langs":["C#"],"tag":"video"},{"id":"e80b290b56","title":"How to create a Dragon in Augmented Reality in Unity ARCore","url":"https://www.youtube.com/watch?v=qTSDPkPyPqs","langRaw":"C#","langs":["C#"],"tag":"video"},{"id":"463b494708","title":"How to Augmented Reality AR Tutorial: ARKit Portal to the Upside Down","url":"https://www.youtube.com/watch?v=Z5AmqMuNi08","langRaw":"C#","langs":["C#"],"tag":"video"},{"id":"eb2b75f2ed","title":"Augmented Reality with Python and OpenCV","url":"https://bitesofcode.wordpress.com/2017/09/12/augmented-reality-with-python-and-opencv-part-1/","langRaw":"Python","langs":["Python"],"tag":""}],"domain":"graphics","domainName":"Đồ họa, Game & Mô phỏng","tagline":"Camera Pose Estimation, Feature Matching / Homography (OpenCV) và Neo vật thể 3D (ARKit/ARCore).","pillarIds":["ar-p1","ar-p2","ar-p3","ar-p4","ar-p5"]},{"name":"BitTorrent Client","slug":"bittorrent-client","readmeAnchor":"build-your-own-bittorrent-client","items":[{"id":"c988e91b6b","title":"Building a BitTorrent client from scratch in C#","url":"https://www.seanjoflynn.com/research/bittorrent.html","langRaw":"C#","langs":["C#"],"tag":""},{"id":"26624e8db8","title":"Building a BitTorrent client from the ground up in Go","url":"https://blog.jse.li/posts/torrent/","langRaw":"Go","langs":["Go"],"tag":""},{"id":"a32a143463","title":"Writing a Bencode Parser","url":"https://xmonader.github.io/nimdays/day02_bencode.html","langRaw":"Nim","langs":["Nim"],"tag":""},{"id":"79f8249111","title":"Write your own bittorrent client","url":"https://allenkim67.github.io/programming/2016/05/04/how-to-make-your-own-bittorrent-client.html","langRaw":"Node.js","langs":["Node.js"],"tag":""},{"id":"1cf905e39f","title":"A BitTorrent client in Python 3.5","url":"http://markuseliasson.se/article/bittorrent-in-python/","langRaw":"Python","langs":["Python"],"tag":""}],"domain":"net-web","domainName":"Mạng, Web & Giao diện","tagline":"Bencode, `.torrent` InfoHash, Tracker/DHT, Peer Wire Protocol và tải mảnh song song (Rarest-First).","pillarIds":["bt-p1","bt-p2","bt-p3","bt-p4","bt-p5"]},{"name":"Blockchain / Cryptocurrency","slug":"blockchain-cryptocurrency","readmeAnchor":"build-your-own-blockchain--cryptocurrency","items":[{"id":"c3b31ae39e","title":"Functional Blockchain","url":"https://beta.observablehq.com/@galletti94/functional-blockchain","langRaw":"ATS","langs":["ATS"],"tag":""},{"id":"4597b348cd","title":"Write your own blockchain and PoW algorithm using Crystal","url":"https://medium.com/@bradford_hamilton/write-your-own-blockchain-and-pow-algorithm-using-crystal-d53d5d9d0c52","langRaw":"Crystal","langs":["Crystal"],"tag":""},{"id":"aa5a70f7ac","title":"Building Blockchain in Go","url":"https://jeiwan.net/posts/building-blockchain-in-go-part-1/","langRaw":"Go","langs":["Go"],"tag":""},{"id":"5cbf7dd487","title":"Code your own blockchain in less than 200 lines of Go","url":"https://medium.com/@mycoralhealth/code-your-own-blockchain-in-less-than-200-lines-of-go-e296282bcffc","langRaw":"Go","langs":["Go"],"tag":""},{"id":"a0d2d1dbbf","title":"Creating Your First Blockchain with Java","url":"https://medium.com/programmers-blockchain/create-simple-blockchain-java-tutorial-from-scratch-6eeed3cb03fa","langRaw":"Java","langs":["Java"],"tag":""},{"id":"77d46b0dd9","title":"A cryptocurrency implementation in less than 1500 lines of code","url":"https://github.com/conradoqg/naivecoin","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"007f1a0cb0","title":"Build your own Blockchain in JavaScript","url":"https://github.com/nambrot/blockchain-in-js","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"b10fc66141","title":"Learn & Build a JavaScript Blockchain","url":"https://medium.com/digital-alchemy-holdings/learn-build-a-javascript-blockchain-part-1-ca61c285821e","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"8b9adde8e1","title":"Creating a blockchain with JavaScript","url":"https://github.com/Savjee/SavjeeCoin","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"732701809d","title":"How To Launch Your Own Production-Ready Cryptocurrency","url":"https://hackernoon.com/how-to-launch-your-own-production-ready-cryptocurrency-ab97cb773371","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"63b9a30d0c","title":"Writing a Blockchain in Node.js","url":"https://www.smashingmagazine.com/2020/02/cryptocurrency-blockchain-node-js/","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"b95ebd90db","title":"Let’s implement a cryptocurrency in Kotlin","url":"https://medium.com/@vasilyf/lets-implement-a-cryptocurrency-in-kotlin-part-1-blockchain-8704069f8580","langRaw":"Kotlin","langs":["Kotlin"],"tag":""},{"id":"ec4885e0c1","title":"Learn Blockchains by Building One","url":"https://hackernoon.com/learn-blockchains-by-building-one-117428612f46","langRaw":"Python","langs":["Python"],"tag":""},{"id":"c6f3972c41","title":"Build your own blockchain: a Python tutorial","url":"http://ecomunsing.com/build-your-own-blockchain","langRaw":"Python","langs":["Python"],"tag":""},{"id":"b3a0a283b1","title":"A Practical Introduction to Blockchain with Python","url":"http://adilmoujahid.com/posts/2018/03/intro-blockchain-bitcoin-python/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"6cc49e2f90","title":"Let’s Build the Tiniest Blockchain","url":"https://medium.com/crypto-currently/lets-build-the-tiniest-blockchain-e70965a248b","langRaw":"Python","langs":["Python"],"tag":""},{"id":"c48201ac46","title":"Programming Blockchains Step-by-Step (Manuscripts Book Edition)","url":"https://github.com/openblockchains/programming-blockchains","langRaw":"Ruby","langs":["Ruby"],"tag":""},{"id":"67e5d20419","title":"How to build a simple actor-based blockchain","url":"https://medium.freecodecamp.org/how-to-build-a-simple-actor-based-blockchain-aac1e996c177","langRaw":"Scala","langs":["Scala"],"tag":""},{"id":"0d3f23e254","title":"Naivecoin: a tutorial for building a cryptocurrency","url":"https://lhartikk.github.io/","langRaw":"TypeScript","langs":["TypeScript"],"tag":""},{"id":"9e22e0a998","title":"NaivecoinStake: a tutorial for building a cryptocurrency with the Proof of Stake consensus","url":"https://naivecoinstake.learn.uno/","langRaw":"TypeScript","langs":["TypeScript"],"tag":""},{"id":"eee21ad36a","title":"Building A Blockchain in Rust & Substrate","url":"https://hackernoon.com/building-a-blockchain-in-rust-and-substrate-a-step-by-step-guide-for-developers-kc223ybp","langRaw":"Rust","langs":["Rust"],"tag":""}],"domain":"data","domainName":"Dữ liệu, Tìm kiếm & Phân tán","tagline":"Sổ cái bất biến, Hash Chain, Merkle Tree, Chữ ký số, UTXO và Đồng thuận PoW/PoS.","pillarIds":["bc-p1","bc-p2","bc-p3","bc-p4","bc-p5"]},{"name":"Bot","slug":"bot","readmeAnchor":"build-your-own-bot","items":[{"id":"4852b0471a","title":"Roll your own IRC bot","url":"https://wiki.haskell.org/Roll_your_own_IRC_bot","langRaw":"Haskell","langs":["Haskell"],"tag":""},{"id":"83be2f662e","title":"Creating a Simple Facebook Messenger AI Bot with API.ai in Node.js","url":"https://tutorials.botsfloor.com/creating-a-simple-facebook-messenger-ai-bot-with-api-ai-in-node-js-50ae2fa5c80d","langRaw":"Node.js","langs":["Node.js"],"tag":""},{"id":"0c12b25a89","title":"How to make a responsive telegram bot","url":"https://www.sohamkamani.com/blog/2016/09/21/making-a-telegram-bot/","langRaw":"Node.js","langs":["Node.js"],"tag":""},{"id":"5af15b578f","title":"Create a Discord bot","url":"https://discordjs.guide/","langRaw":"Node.js","langs":["Node.js"],"tag":""},{"id":"3c1df85fe7","title":"gifbot - Building a GitHub App","url":"https://blog.scottlogic.com/2017/05/22/gifbot-github-integration.html","langRaw":"Node.js","langs":["Node.js"],"tag":""},{"id":"d2e757c0a7","title":"Building A Simple AI Chatbot With Web Speech API And Node.js","url":"https://www.smashingmagazine.com/2017/08/ai-chatbot-web-speech-api-node-js/","langRaw":"Node.js","langs":["Node.js"],"tag":""},{"id":"b748583602","title":"How to Build Your First Slack Bot with Python","url":"https://www.fullstackpython.com/blog/build-first-slack-bot-python.html","langRaw":"Python","langs":["Python"],"tag":""},{"id":"72b2d3b910","title":"How to build a Slack Bot with Python using Slack Events API & Django under 20 minute","url":"https://medium.com/freehunch/how-to-build-a-slack-bot-with-python-using-slack-events-api-django-under-20-minute-code-included-269c3a9bf64e","langRaw":"Python","langs":["Python"],"tag":""},{"id":"c30f7adeae","title":"Build a Reddit Bot","url":"https://pythonforengineers.com/blog/build-a-reddit-bot-part-1/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"acebc74d7c","title":"How To Make A Reddit Bot","url":"https://www.youtube.com/watch?v=krTUf7BpTc0","langRaw":"Python","langs":["Python"],"tag":"video"},{"id":"5c39736e1b","title":"How To Create a Telegram Bot Using Python","url":"https://www.freecodecamp.org/news/how-to-create-a-telegram-bot-using-python/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"ec985a6624","title":"Create a Twitter Bot in Python Using Tweepy","url":"https://medium.freecodecamp.org/creating-a-twitter-bot-in-python-with-tweepy-ac524157a607","langRaw":"Python","langs":["Python"],"tag":""},{"id":"495cd301c7","title":"Build A Cryptocurrency Trading Bot with R","url":"https://towardsdatascience.com/build-a-cryptocurrency-trading-bot-with-r-1445c429e1b1","langRaw":"R","langs":["R"],"tag":""},{"id":"035c6e5f3b","title":"A bot for Starcraft in Rust, C or any other language","url":"https://habr.com/en/post/436254/","langRaw":"Rust","langs":["Rust"],"tag":""}],"domain":"tools","domainName":"Công cụ & Hệ thống bổ trợ","tagline":"Kiến trúc Bot đa nền tảng: Webhook vs Polling/Gateway, Event Routing, Rate Limit và Idempotent State.","pillarIds":["bot-p1","bot-p2","bot-p3","bot-p4","bot-p5"]},{"name":"Command-Line Tool","slug":"command-line-tool","readmeAnchor":"build-your-own-command-line-tool","items":[{"id":"499a776351","title":"Visualize your local git contributions with Go","url":"https://flaviocopes.com/go-git-contributions/","langRaw":"Go","langs":["Go"],"tag":""},{"id":"6ea3f0a805","title":"Build a command line app with Go: lolcat","url":"https://flaviocopes.com/go-tutorial-lolcat/","langRaw":"Go","langs":["Go"],"tag":""},{"id":"fa80aeb029","title":"Building a cli command with Go: cowsay","url":"https://flaviocopes.com/go-tutorial-cowsay/","langRaw":"Go","langs":["Go"],"tag":""},{"id":"14a60c0b48","title":"Go CLI tutorial: fortune clone","url":"https://flaviocopes.com/go-tutorial-fortune/","langRaw":"Go","langs":["Go"],"tag":""},{"id":"a9270be4f2","title":"Writing a stow alternative to manage dotfiles","url":"https://xmonader.github.io/nimdays/day06_nistow.html","langRaw":"Nim","langs":["Nim"],"tag":""},{"id":"8af7e0329f","title":"Create a CLI tool in Javascript","url":"https://citw.dev/tutorial/create-your-own-cli-tool","langRaw":"Node.js","langs":["Node.js"],"tag":""},{"id":"6bc9f82b5b","title":"Command line apps in Rust","url":"https://rust-cli.github.io/book/index.html","langRaw":"Rust","langs":["Rust"],"tag":""},{"id":"f0932ce472","title":"Writing a Command Line Tool in Rust","url":"https://mattgathu.dev/2017/08/29/writing-cli-app-rust.html","langRaw":"Rust","langs":["Rust"],"tag":""},{"id":"0f9121e634","title":"Build Your Own CLI App in Zig from Scratch","url":"https://rebuild-x.github.io/docs/#/./zig/terminal/cli","langRaw":"Zig","langs":["Zig"],"tag":""}],"domain":"tools","domainName":"Công cụ & Hệ thống bổ trợ","tagline":"Thiết kế CLI chuẩn Unix: Flag Parsing, TTY detection, Pipe composability, Exit Codes và UX đầu cuối.","pillarIds":["cli-p1","cli-p2","cli-p3","cli-p4","cli-p5"]},{"name":"Database","slug":"database","readmeAnchor":"build-your-own-database","items":[{"id":"14e7feab13","title":"Let's Build a Simple Database","url":"https://cstack.github.io/db_tutorial/","langRaw":"C","langs":["C"],"tag":""},{"id":"3a830b679b","title":"Build Your Own Redis from Scratch","url":"https://build-your-own.org/redis","langRaw":"C++","langs":["C++"],"tag":""},{"id":"181290c421","title":"Build Your Own Database","url":"https://web.archive.org/web/2017/https://www.codeproject.com/Articles/1029838/Build-Your-Own-Database","langRaw":"C#","langs":["C#"],"tag":""},{"id":"bb266befe3","title":"An Archaeology-Inspired Database","url":"http://aosabook.org/en/500L/an-archaeology-inspired-database.html","langRaw":"Clojure","langs":["Clojure"],"tag":""},{"id":"4d93031cf2","title":"Why you should build your own NoSQL Database","url":"https://medium.com/@marceloboeira/why-you-should-build-your-own-nosql-database-9bbba42039f5","langRaw":"Crystal","langs":["Crystal"],"tag":""},{"id":"5287bd4a16","title":"Build Your Own Database from Scratch: From B+Tree To SQL in 3000 Lines","url":"https://build-your-own.org/database/","langRaw":"Go","langs":["Go"],"tag":""},{"id":"5d6811bbd1","title":"Code a database in 45 steps: a series of test-driven small coding puzzles","url":"https://trialofcode.org/database/","langRaw":"Go","langs":["Go"],"tag":""},{"id":"b45e6b9327","title":"Build Your Own Redis from Scratch","url":"https://www.build-redis-from-scratch.dev/","langRaw":"Go","langs":["Go"],"tag":""},{"id":"edfe017207","title":"Dagoba: an in-memory graph database","url":"http://aosabook.org/en/500L/dagoba-an-in-memory-graph-database.html","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"50ad565cfa","title":"DBDB: Dog Bed Database","url":"http://aosabook.org/en/500L/dbdb-dog-bed-database.html","langRaw":"Python","langs":["Python"],"tag":""},{"id":"fafec22fe2","title":"Write your own miniature Redis with Python","url":"http://charlesleifer.com/blog/building-a-simple-redis-server-with-python/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"43695ad28a","title":"Build your own fast, persistent KV store in Ruby","url":"https://dineshgowda.com/posts/build-your-own-persistent-kv-store/","langRaw":"Ruby","langs":["Ruby"],"tag":""},{"id":"f22208bab9","title":"Mini-LSM: Build a Database Storage Engine in Rust","url":"https://skyzh.github.io/mini-lsm/","langRaw":"Rust","langs":["Rust"],"tag":""},{"id":"00b911eb07","title":"Build your own Redis client and server","url":"https://tokio.rs/tokio/tutorial/setup","langRaw":"Rust","langs":["Rust"],"tag":""},{"id":"439d296a3a","title":"Vector Database from Scratch","url":"https://skyzh.github.io/vector-db-from-scratch/","langRaw":"Rust","langs":["Rust"],"tag":""},{"id":"adfa6c7f3e","title":"A Practical Guide to Building a Cost-Based Query Planner","url":"https://github.com/tuannh982/query-planner-guide","langRaw":"Scala","langs":["Scala"],"tag":""}],"domain":"data","domainName":"Dữ liệu, Tìm kiếm & Phân tán","tagline":"Storage Engine (B+Tree vs LSM-Tree), WAL, ACID, Transaction Isolation và Query Planner.","pillarIds":["db-p1","db-p2","db-p3","db-p4","db-p5"]},{"name":"Distributed Systems","slug":"distributed-systems","readmeAnchor":"build-your-own-distributed-systems","items":[{"id":"c17efc265a","title":"Building Your Own Kafka-like System From Scratch: A Step-by-Step Guide","url":"https://github.com/buildthingsuseful/build-your-own-kafka","langRaw":"Java","langs":["Java"],"tag":""}],"domain":"data","domainName":"Dữ liệu, Tìm kiếm & Phân tán","tagline":"Nhân bản log kiểu Kafka, Consensus (Raft/Paxos), Partitioning, Idempotency và định lý CAP.","pillarIds":["dist-p1","dist-p2","dist-p3","dist-p4","dist-p5"]},{"name":"Docker","slug":"docker","readmeAnchor":"build-your-own-docker","items":[{"id":"678c3f0228","title":"Linux containers in 500 lines of code","url":"https://blog.lizzie.io/linux-containers-in-500-loc.html","langRaw":"C","langs":["C"],"tag":""},{"id":"64bd629a0f","title":"Build Your Own Container Using Less than 100 Lines of Go","url":"https://www.infoq.com/articles/build-a-container-golang","langRaw":"Go","langs":["Go"],"tag":""},{"id":"dbd031d061","title":"Building a container from scratch in Go","url":"https://www.youtube.com/watch?v=8fi7uSYlOdc","langRaw":"Go","langs":["Go"],"tag":"video"},{"id":"a89bf761d4","title":"A workshop on Linux containers: Rebuild Docker from Scratch","url":"https://github.com/Fewbytes/rubber-docker","langRaw":"Python","langs":["Python"],"tag":""},{"id":"a6aed901d3","title":"A proof-of-concept imitation of Docker, written in 100% Python","url":"https://github.com/tonybaloney/mocker","langRaw":"Python","langs":["Python"],"tag":""},{"id":"b072a23791","title":"Docker implemented in around 100 lines of bash","url":"https://github.com/p8952/bocker","langRaw":"Shell","langs":["Shell"],"tag":""}],"domain":"systems","domainName":"Hệ thống, OS & Phần cứng","tagline":"Container không phải máy ảo: chỉ là Process Linux bình thường khoác áo Namespaces, Cgroups và OverlayFS.","pillarIds":["dk-p1","dk-p2","dk-p3","dk-p4","dk-p5"]},{"name":"Emulator / Virtual Machine","slug":"emulator-virtual-machine","readmeAnchor":"build-your-own-emulator--virtual-machine","items":[{"id":"34a9d7e019","title":"Home-grown bytecode interpreters","url":"https://medium.com/bumble-tech/home-grown-bytecode-interpreters-51e12d59b25c","langRaw":"C","langs":["C"],"tag":""},{"id":"5d622e3ecb","title":"Virtual machine in C","url":"http://web.archive.org/web/20200121100942/https://blog.felixangell.com/virtual-machine-in-c/","langRaw":"C","langs":["C"],"tag":""},{"id":"0cb55c5524","title":"Write your Own Virtual Machine","url":"https://justinmeiners.github.io/lc3-vm/","langRaw":"C","langs":["C"],"tag":""},{"id":"d0f9fbe836","title":"Writing a Game Boy emulator, Cinoop","url":"https://cturt.github.io/cinoop.html","langRaw":"C","langs":["C"],"tag":""},{"id":"b4e8afdb0d","title":"How to write an emulator (CHIP-8 interpreter)","url":"https://multigesture.net/articles/how-to-write-an-emulator-chip-8-interpreter/","langRaw":"C++","langs":["C++"],"tag":""},{"id":"8bdf40126d","title":"Emulation tutorial (CHIP-8 interpreter)","url":"http://www.codeslinger.co.uk/pages/projects/chip8.html","langRaw":"C++","langs":["C++"],"tag":""},{"id":"8a6f394ff6","title":"Emulation tutorial (GameBoy emulator)","url":"http://www.codeslinger.co.uk/pages/projects/gameboy.html","langRaw":"C++","langs":["C++"],"tag":""},{"id":"551dc3f663","title":"Emulation tutorial (Master System emulator)","url":"http://www.codeslinger.co.uk/pages/projects/mastersystem/memory.html","langRaw":"C++","langs":["C++"],"tag":""},{"id":"c432cb6467","title":"NES Emulator From Scratch","url":"https://www.youtube.com/playlist?list=PLrOv9FMX8xJHqMvSGB_9G9nZZ_4IgteYf","langRaw":"C++","langs":["C++"],"tag":"video"},{"id":"b6f556d7ca","title":"CHIP-8 in Common Lisp","url":"http://stevelosh.com/blog/2016/12/chip8-cpu/","langRaw":"Common Lisp","langs":["Common Lisp"],"tag":""},{"id":"7ac696b9ca","title":"GameBoy Emulation in JavaScript","url":"http://imrannazar.com/GameBoy-Emulation-in-JavaScript","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"b636674f65","title":"Emulation Basics: Write your own Chip 8 Emulator/Interpreter","url":"http://omokute.blogspot.com.br/2012/06/emulation-basics-write-your-own-chip-8.html","langRaw":"Python","langs":["Python"],"tag":""},{"id":"10f5c095a3","title":"0dmg: Learning Rust by building a partial Game Boy emulator","url":"https://jeremybanks.github.io/0dmg/","langRaw":"Rust","langs":["Rust"],"tag":""}],"domain":"systems","domainName":"Hệ thống, OS & Phần cứng","tagline":"Giả lập phần cứng (CHIP-8, GameBoy, NES, LC-3) và máy ảo Bytecode (Stack vs Register VM).","pillarIds":["vm-p1","vm-p2","vm-p3","vm-p4","vm-p5"]},{"name":"Front-end Framework / Library","slug":"front-end-framework-library","readmeAnchor":"build-your-own-front-end-framework--library","items":[{"id":"06ac50056c","title":"WTF is JSX (Let's Build a JSX Renderer)","url":"https://jasonformat.com/wtf-is-jsx/","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"31edd01f93","title":"A DIY guide to build your own React","url":"https://github.com/pomber/didact","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"66c99beb7b","title":"Building React From Scratch","url":"https://www.youtube.com/watch?v=_MAD4Oly9yg","langRaw":"JavaScript","langs":["JavaScript"],"tag":"video"},{"id":"730bd462bd","title":"Gooact: React in 160 lines of JavaScript","url":"https://medium.com/@sweetpalma/gooact-react-in-160-lines-of-javascript-44e0742ad60f","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"ed0bd6e64d","title":"Learn how React Reconciler package works by building your own lightweight React DOM","url":"https://hackernoon.com/learn-you-some-custom-react-renderers-aed7164a4199","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"fa7fff229f","title":"Build Yourself a Redux","url":"https://zapier.com/engineering/how-to-build-redux/","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"da22bb4313","title":"Let’s Write Redux!","url":"https://www.jamasoftware.com/blog/lets-write-redux/","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"23f9211645","title":"Redux: Implementing Store from Scratch","url":"https://egghead.io/lessons/react-redux-implementing-store-from-scratch","langRaw":"JavaScript","langs":["JavaScript"],"tag":"video"},{"id":"0f0c42617b","title":"Build Your own Simplified AngularJS in 200 Lines of JavaScript","url":"https://blog.mgechev.com/2015/03/09/build-learn-your-own-light-lightweight-angularjs/","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"dba46b0460","title":"Make Your Own AngularJS","url":"http://teropa.info/blog/2013/11/03/make-your-own-angular-part-1-scopes-and-digest.html","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"dcb5f4f8c6","title":"How to write your own Virtual DOM","url":"https://medium.com/@deathmood/how-to-write-your-own-virtual-dom-ee74acc13060","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"ba1c3aa12d","title":"Building a frontend framework, from scratch, with components (templating, state, VDOM)","url":"https://mfrachet.github.io/create-frontend-framework/","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"fadb3e2e43","title":"Build your own React","url":"https://pomb.us/build-your-own-react/","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"6891f1cef8","title":"Building a Custom React Renderer","url":"https://youtu.be/CGpMlWVcHok","langRaw":"JavaScript","langs":["JavaScript"],"tag":"video"},{"id":"ef762acbe3","title":"Build your own Svelte","url":"https://www.youtube.com/playlist?list=PLoKaNN3BjQX1OQmFzK9SJnFXEurm1-UxQ","langRaw":"JavaScript","langs":["JavaScript"],"tag":"video"},{"id":"fd33e621e0","title":"chibivue","url":"https://book.chibivue.land/","langRaw":"TypeScript","langs":["TypeScript"],"tag":""}],"domain":"net-web","domainName":"Mạng, Web & Giao diện","tagline":"Cơ chế Reactive UI: Virtual DOM vs Signals/Dirty-Checking, Reconciliation, Fibers và State Store.","pillarIds":["fe-p1","fe-p2","fe-p3","fe-p4","fe-p5"]},{"name":"Game","slug":"game","readmeAnchor":"build-your-own-game","items":[{"id":"5c6289228f","title":"Handmade Hero","url":"https://handmadehero.org/","langRaw":"C","langs":["C"],"tag":""},{"id":"df3289d8e4","title":"How to Program an NES game in C","url":"https://nesdoug.com/","langRaw":"C","langs":["C"],"tag":""},{"id":"94fc1d67e5","title":"Chess Engine In C","url":"https://www.youtube.com/playlist?list=PLZ1QII7yudbc-Ky058TEaOstZHVbT-2hg","langRaw":"C","langs":["C"],"tag":"video"},{"id":"7c92d4a919","title":"Let's Make: Dangerous Dave","url":"https://www.youtube.com/playlist?list=PLSkJey49cOgTSj465v2KbLZ7LMn10bCF9","langRaw":"C","langs":["C"],"tag":"video"},{"id":"c7e0a9b727","title":"Learn Video Game Programming in C","url":"https://www.youtube.com/playlist?list=PLT6WFYYZE6uLMcPGS3qfpYm7T_gViYMMt","langRaw":"C","langs":["C"],"tag":"video"},{"id":"d0dc08a79d","title":"Coding A Sudoku Solver in C","url":"https://www.youtube.com/playlist?list=PLkTXsX7igf8edTYU92nU-f5Ntzuf-RKvW","langRaw":"C","langs":["C"],"tag":"video"},{"id":"1a504e0717","title":"Coding a Rogue/Nethack RPG in C","url":"https://www.youtube.com/playlist?list=PLkTXsX7igf8erbWGYT4iSAhpnJLJ0Nk5G","langRaw":"C","langs":["C"],"tag":"video"},{"id":"1a5acb4eb7","title":"On Tetris and Reimplementation","url":"https://brennan.io/2015/06/12/tetris-reimplementation/","langRaw":"C","langs":["C"],"tag":""},{"id":"6142c43192","title":"Breakout","url":"https://learnopengl.com/In-Practice/2D-Game/Breakout","langRaw":"C++","langs":["C++"],"tag":""},{"id":"fcebb2c2e9","title":"Beginning Game Programming v2.0","url":"http://lazyfoo.net/tutorials/SDL/","langRaw":"C++","langs":["C++"],"tag":""},{"id":"99545f26af","title":"Tetris tutorial in C++ platform independent focused in game logic for beginners","url":"http://javilop.com/gamedev/tetris-tutorial-in-c-platform-independent-focused-in-game-logic-for-beginners/","langRaw":"C++","langs":["C++"],"tag":""},{"id":"fddb08752a","title":"Remaking Cavestory in C++","url":"https://www.youtube.com/watch?v=ETvApbD5xRo&list=PLNOBk_id22bw6LXhrGfhVwqQIa-M2MsLa","langRaw":"C++","langs":["C++"],"tag":"video"},{"id":"b6299fd950","title":"Reconstructing Cave Story","url":"https://www.youtube.com/playlist?list=PL006xsVEsbKjSKBmLu1clo85yLrwjY67X","langRaw":"C++","langs":["C++"],"tag":"video"},{"id":"0d53ad501e","title":"Space Invaders from Scratch","url":"http://nicktasios.nl/posts/space-invaders-from-scratch-part-1.html","langRaw":"C++","langs":["C++"],"tag":""},{"id":"40b4c063c3","title":"Learn C# by Building a Simple RPG","url":"http://scottlilly.com/learn-c-by-building-a-simple-rpg-index/","langRaw":"C#","langs":["C#"],"tag":""},{"id":"f5affa0967","title":"Creating a Roguelike Game in C#","url":"https://roguesharp.wordpress.com/","langRaw":"C#","langs":["C#"],"tag":""},{"id":"26d7c100f5","title":"Build a C#/WPF RPG","url":"https://scottlilly.com/build-a-cwpf-rpg/","langRaw":"C#","langs":["C#"],"tag":""},{"id":"4200d78555","title":"Games With Go","url":"https://www.youtube.com/playlist?list=PLDZujg-VgQlZUy1iCqBbe5faZLMkA3g2x","langRaw":"Go","langs":["Go"],"tag":"video"},{"id":"3279ec5721","title":"How to Make a 2D Game in Java","url":"https://www.youtube.com/watch?v=om59cwR7psI&list=PL_QPQmz5C6WUF-pOQDsbsKbaBZqXj4qSq","langRaw":"Java","langs":["Java"],"tag":"video"},{"id":"1a88566ca0","title":"Code a 2D Game Engine using Java - Full Course for Beginners","url":"https://www.youtube.com/watch?v=025QFeZfeyM","langRaw":"Java","langs":["Java"],"tag":"video"},{"id":"7649086453","title":"3D Game Development with LWJGL 3","url":"https://ahbejarano.gitbook.io/lwjglgamedev/","langRaw":"Java","langs":["Java"],"tag":""},{"id":"121f45b8a6","title":"2D breakout game using Phaser","url":"https://developer.mozilla.org/en-US/docs/Games/Tutorials/2D_breakout_game_Phaser","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"6a6031565d","title":"How to Make Flappy Bird in HTML5 With Phaser","url":"http://www.lessmilk.com/tutorial/flappy-bird-phaser-1","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"8383ddcf24","title":"Developing Games with React, Redux, and SVG","url":"https://auth0.com/blog/developing-games-with-react-redux-and-svg-part-1/","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"24abe6b800","title":"Build your own 8-Ball Pool game from scratch","url":"https://www.youtube.com/watch?v=aXwCrtAo4Wc","langRaw":"JavaScript","langs":["JavaScript"],"tag":"video"},{"id":"d795fd2ca5","title":"How to Make Your First Roguelike","url":"https://gamedevelopment.tutsplus.com/tutorials/how-to-make-your-first-roguelike--gamedev-13677","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"9e07fe1455","title":"Think like a programmer: How to build Snake using only JavaScript, HTML & CSS","url":"https://medium.freecodecamp.org/think-like-a-programmer-how-to-build-snake-using-only-javascript-html-and-css-7b1479c3339e","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"620542308b","title":"BYTEPATH","url":"https://github.com/SSYGEN/blog/issues/30","langRaw":"Lua","langs":["Lua"],"tag":""},{"id":"f961ca339c","title":"Developing Games With PyGame","url":"https://pythonprogramming.net/pygame-python-3-part-1-intro/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"27cbf51c8d","title":"Making Games with Python & Pygame","url":"https://inventwithpython.com/makinggames.pdf","langRaw":"Python","langs":["Python"],"tag":"pdf"},{"id":"cfaa7d4599","title":"Roguelike Tutorial Revised","url":"http://rogueliketutorials.com/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"95d3d8d68e","title":"Developing Games With Ruby","url":"https://leanpub.com/developing-games-with-ruby/read","langRaw":"Ruby","langs":["Ruby"],"tag":""},{"id":"6ecdddaec6","title":"Ruby Snake","url":"https://www.diatomenterprises.com/gamedev-on-ruby-why-not/","langRaw":"Ruby","langs":["Ruby"],"tag":""},{"id":"83dac204fa","title":"Adventures in Rust: A Basic 2D Game","url":"https://a5huynh.github.io/posts/2018/adventures-in-rust/","langRaw":"Rust","langs":["Rust"],"tag":""},{"id":"546e957c25","title":"Roguelike Tutorial in Rust + tcod","url":"https://tomassedovic.github.io/roguelike-tutorial/","langRaw":"Rust","langs":["Rust"],"tag":""}],"domain":"graphics","domainName":"Đồ họa, Game & Mô phỏng","tagline":"Game Loop chuẩn, quản lý Entity/ECS, State Machine, Input Handling, AI hành vi và Tilemap/Pathfinding.","pillarIds":["gm-p1","gm-p2","gm-p3","gm-p4","gm-p5"]},{"name":"Git","slug":"git","readmeAnchor":"build-your-own-git","items":[{"id":"b6dc28471c","title":"Reimplementing “git clone” in Haskell from the bottom up","url":"http://stefan.saasen.me/articles/git-clone-in-haskell-from-the-bottom-up/","langRaw":"Haskell","langs":["Haskell"],"tag":""},{"id":"961985c15b","title":"Gitlet","url":"http://gitlet.maryrosecook.com/docs/gitlet.html","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"9fefa7f730","title":"Build GIT - Learn GIT","url":"https://kushagra.dev/blog/build-git-learn-git/","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"6a6eb62b8d","title":"Build And Learn Git With PHP","url":"https://omar-ahmed-elshiekh.github.io/git-php-doc-website/","langRaw":"PHP","langs":["PHP"],"tag":""},{"id":"e65590de96","title":"Just enough of a Git client to create a repo, commit, and push itself to GitHub","url":"https://benhoyt.com/writings/pygit/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"e7bad5509a","title":"Write yourself a Git!","url":"https://wyag.thb.lt/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"2243b18ac9","title":"ugit: Learn Git Internals by Building Git Yourself","url":"https://www.leshenko.net/p/ugit/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"a9915d82b2","title":"Rebuilding Git in Ruby","url":"https://robots.thoughtbot.com/rebuilding-git-in-ruby","langRaw":"Ruby","langs":["Ruby"],"tag":""}],"domain":"tools","domainName":"Công cụ & Hệ thống bổ trợ","tagline":"Git không lưu danh sách diff: nó là Content-Addressable Filesystem với Blob, Tree, Commit và Branch chỉ là con trỏ 41 byte.","pillarIds":["git-p1","git-p2","git-p3","git-p4","git-p5"]},{"name":"Memory Allocator","slug":"memory-allocator","readmeAnchor":"build-your-own-memory-allocator","items":[{"id":"2e31167f94","title":"Malloc is not magic -- Implementing your own memory allocator","url":"https://medium.com/p/e0354e914402","langRaw":"C","langs":["C"],"tag":""},{"id":"c09f8b1173","title":"Malloc tutorial","url":"https://danluu.com/malloc-tutorial/","langRaw":"C","langs":["C"],"tag":""}],"domain":"systems","domainName":"Hệ thống, OS & Phần cứng","tagline":"Bản chất `malloc` / `free`: quản lý Heap, phân mảnh bộ nhớ, gộp block và căn lề alignment.","pillarIds":["mem-p1","mem-p2","mem-p3","mem-p4","mem-p5"]},{"name":"Network Stack","slug":"network-stack","readmeAnchor":"build-your-own-network-stack","items":[{"id":"d31f83c9b4","title":"Beej's Guide to Network Programming","url":"http://beej.us/guide/bgnet/","langRaw":"C","langs":["C"],"tag":""},{"id":"83179b9d71","title":"Let's code a TCP/IP stack","url":"http://www.saminiir.com/lets-code-tcp-ip-stack-1-ethernet-arp/","langRaw":"C","langs":["C"],"tag":""},{"id":"6cca1bcd3f","title":"Build your own VPN/Virtual Switch","url":"https://github.com/peiyuanix/build-your-own-zerotier","langRaw":"C / Python","langs":["C","Python"],"tag":""},{"id":"adefc7b548","title":"How to build a network stack in Ruby","url":"https://medium.com/geckoboard-under-the-hood/how-to-build-a-network-stack-in-ruby-f73aeb1b661b","langRaw":"Ruby","langs":["Ruby"],"tag":""}],"domain":"net-web","domainName":"Mạng, Web & Giao diện","tagline":"Đóng gói tầng mạng: Ethernet, ARP, IP, TCP State Machine, Sockets và truyền tin tin cậy trên dây dẫn.","pillarIds":["net-p1","net-p2","net-p3","net-p4","net-p5"]},{"name":"Neural Network","slug":"neural-network","readmeAnchor":"build-your-own-neural-network","items":[{"id":"b692e671f9","title":"Neural Network OCR","url":"https://web.archive.org/web/2012/http://www.codeproject.com/Articles/11285/Neural-Network-OCR","langRaw":"C#","langs":["C#"],"tag":""},{"id":"ac68184fe4","title":"Building Neural Networks in F#: Part 1","url":"https://medium.com/data-science/building-neural-networks-in-f-part-1-a2832ae972e6","langRaw":"F#","langs":["F#"],"tag":""},{"id":"e2af2f30bd","title":"Building Neural Networks in F#: Part 2","url":"https://medium.com/data-science/building-neural-networks-in-f-part-2-training-evaluation-5e3a68889da6","langRaw":"F#","langs":["F#"],"tag":""},{"id":"aab2be7833","title":"Build a multilayer perceptron with Golang","url":"https://made2591.github.io/posts/neuralnetwork","langRaw":"Go","langs":["Go"],"tag":""},{"id":"e0ab3fa8c1","title":"How to build a simple artificial neural network with Go","url":"https://sausheong.github.io/posts/how-to-build-a-simple-artificial-neural-network-with-go/","langRaw":"Go","langs":["Go"],"tag":""},{"id":"ba25eed382","title":"Building a Neural Net from Scratch in Go","url":"https://datadan.io/blog/neural-net-with-go","langRaw":"Go","langs":["Go"],"tag":""},{"id":"d300dd7e39","title":"Practical Dependent Types in Haskell: Type-Safe Neural Networks (Part 1)","url":"https://blog.jle.im/entry/practical-dependent-types-in-haskell-1.html","langRaw":"Haskell","langs":["Haskell"],"tag":""},{"id":"6f2bb79038","title":"Neural Networks - The Nature of Code","url":"https://www.youtube.com/playlist?list=PLRqwX-V7Uu6aCibgK1PTWWu9by6XFdCfh","langRaw":"JavaScript / Java","langs":["JavaScript","Java"],"tag":"video"},{"id":"ad2f5baea1","title":"Neural networks from scratch for JavaScript linguists (Part1 — The Perceptron)","url":"https://hackernoon.com/neural-networks-from-scratch-for-javascript-linguists-part1-the-perceptron-632a4d1fbad2","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"5497263a6f","title":"A Neural Network in 11 lines of Python","url":"https://iamtrask.github.io/2015/07/12/basic-python-network/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"f6cbae2580","title":"Build Deep Learning From Scratch (reimplement PyTorch internals across 34 stages)","url":"https://github.com/roiamiel1/Build-Deep-Learning-From-Scratch","langRaw":"Python","langs":["Python"],"tag":""},{"id":"f410f56dd6","title":"Implement a Neural Network from Scratch","url":"https://victorzhou.com/blog/intro-to-neural-networks/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"b4d1d2e1e3","title":"Optical Character Recognition (OCR)","url":"http://aosabook.org/en/500L/optical-character-recognition-ocr.html","langRaw":"Python","langs":["Python"],"tag":""},{"id":"28a17eb936","title":"Traffic signs classification with a convolutional network","url":"https://navoshta.com/traffic-signs-classification/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"540f226afc","title":"Generate Music using LSTM Neural Network in Keras","url":"https://towardsdatascience.com/how-to-generate-music-using-a-lstm-neural-network-in-keras-68786834d4c5","langRaw":"Python","langs":["Python"],"tag":""},{"id":"7eefca48a3","title":"An Introduction to Convolutional Neural Networks","url":"https://victorzhou.com/blog/intro-to-cnns-part-1/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"53cd7d66b6","title":"Neural Networks: Zero to Hero","url":"https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ","langRaw":"Python","langs":["Python"],"tag":""},{"id":"5448597c8d","title":"Neural Networks and Deep Learning","url":"http://neuralnetworksanddeeplearning.com/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"2e32f62398","title":"SlowTorch: Implementation of PyTorch from the ground up in 100% pure Python","url":"https://github.com/xames3/slowtorch","langRaw":"Python","langs":["Python"],"tag":""},{"id":"23872d5c5b","title":"Deep Learning from First Principles","url":"https://ai.palashkantikundu.in","langRaw":"Rust","langs":["Rust"],"tag":""}],"domain":"ai-ml","domainName":"AI, ML & Thị giác","tagline":"Perceptron, Backpropagation, Autograd và các kiến trúc nền CNN / RNN / LSTM.","pillarIds":["nn-p1","nn-p2","nn-p3","nn-p4","nn-p5"]},{"name":"Operating System","slug":"operating-system","readmeAnchor":"build-your-own-operating-system","items":[{"id":"132ea3f4cf","title":"Writing a Tiny x86 Bootloader","url":"http://joebergeron.io/posts/post_two.html","langRaw":"Assembly","langs":["Assembly"],"tag":""},{"id":"ef75d63fa1","title":"Baking Pi – Operating Systems Development","url":"http://www.cl.cam.ac.uk/projects/raspberrypi/tutorials/os/index.html","langRaw":"Assembly","langs":["Assembly"],"tag":""},{"id":"6191e9a51b","title":"[Part 1] Simple Bootloader for Linux","url":"https://medium.com/@7amza.dridi/part-1-simple-bootloader-for-linux-6fec2ba20346","langRaw":"Assembly","langs":["Assembly"],"tag":""},{"id":"c22a021dc1","title":"Building a software and hardware stack for a simple computer from scratch","url":"https://www.youtube.com/watch?v=ZjwvMcP3Nf0&list=PLU94OURih-CiP4WxKSMt3UcwMSDM3aTtX","langRaw":"C","langs":["C"],"tag":"video"},{"id":"2657e9ede7","title":"Operating Systems: From 0 to 1","url":"https://tuhdo.github.io/os01/","langRaw":"C","langs":["C"],"tag":""},{"id":"b58ae46da3","title":"The little book about OS development","url":"https://littleosbook.github.io/","langRaw":"C","langs":["C"],"tag":""},{"id":"22f6089bd1","title":"Roll your own toy UNIX-clone OS","url":"https://web.archive.org/web/2020/https://jamesmolloy.co.uk/tutorial_html/","langRaw":"C","langs":["C"],"tag":""},{"id":"89d05c4cf3","title":"Kernel 101 – Let’s write a Kernel","url":"https://arjunsreedharan.org/post/82710718100/kernel-101-lets-write-a-kernel","langRaw":"C","langs":["C"],"tag":""},{"id":"70fb54ebba","title":"Kernel 201 – Let’s write a Kernel with keyboard and screen support","url":"https://arjunsreedharan.org/post/99370248137/kernel-201-lets-write-a-kernel-with-keyboard","langRaw":"C","langs":["C"],"tag":""},{"id":"b40ada3a77","title":"Build a minimal multi-tasking kernel for ARM from scratch","url":"https://github.com/jserv/mini-arm-os","langRaw":"C","langs":["C"],"tag":""},{"id":"387ef1bebb","title":"How to create an OS from scratch","url":"https://github.com/cfenollosa/os-tutorial","langRaw":"C","langs":["C"],"tag":""},{"id":"1e04757cfa","title":"Hack the virtual memory","url":"https://blog.holbertonschool.com/hack-the-virtual-memory-c-strings-proc/","langRaw":"C","langs":["C"],"tag":""},{"id":"c3ba0901e3","title":"Learning operating system development using Linux kernel and Raspberry Pi","url":"https://github.com/s-matyukevich/raspberry-pi-os","langRaw":"C","langs":["C"],"tag":""},{"id":"33aca0c6f5","title":"Operating systems development for Dummies","url":"https://medium.com/@lduck11007/operating-systems-development-for-dummies-3d4d786e8ac","langRaw":"C","langs":["C"],"tag":""},{"id":"f9491b6646","title":"Operating System in 1,000 Lines","url":"https://operating-system-in-1000-lines.vercel.app/en/","langRaw":"C","langs":["C"],"tag":""},{"id":"ba710eb8ab","title":"Write your own Operating System","url":"https://www.youtube.com/playlist?list=PLHh55M_Kq4OApWScZyPl5HhgsTJS9MZ6M","langRaw":"C++","langs":["C++"],"tag":"video"},{"id":"be57bffa6a","title":"Writing a Bootloader","url":"http://3zanders.co.uk/2017/10/13/writing-a-bootloader/","langRaw":"C++","langs":["C++"],"tag":""},{"id":"e063b4cce5","title":"Writing an OS in Rust","url":"https://os.phil-opp.com/","langRaw":"Rust","langs":["Rust"],"tag":""},{"id":"443a67709c","title":"Add RISC-V Rust Operating System Tutorial","url":"https://osblog.stephenmarz.com/","langRaw":"Rust","langs":["Rust"],"tag":""},{"id":"07690a5afb","title":"Linux from scratch","url":"https://linuxfromscratch.org/lfs","langRaw":"(any)","langs":["(any)"],"tag":""}],"domain":"systems","domainName":"Hệ thống, OS & Phần cứng","tagline":"Bootloader, Kernel, ngắt (Interrupts), bộ nhớ ảo (Paging), lập lịch tiến trình và System Calls.","pillarIds":["os-p1","os-p2","os-p3","os-p4","os-p5"]},{"name":"Physics Engine","slug":"physics-engine","readmeAnchor":"build-your-own-physics-engine","items":[{"id":"fe43a0a940","title":"Video Game Physics Tutorial","url":"https://www.toptal.com/game/video-game-physics-part-i-an-introduction-to-rigid-body-dynamics","langRaw":"C","langs":["C"],"tag":""},{"id":"a8b0d4c874","title":"Game physics series by Allen Chou","url":"http://allenchou.net/game-physics-series/","langRaw":"C++","langs":["C++"],"tag":""},{"id":"2f0eceb78e","title":"How to Create a Custom Physics Engine","url":"https://gamedevelopment.tutsplus.com/series/how-to-create-a-custom-physics-engine--gamedev-12715","langRaw":"C++","langs":["C++"],"tag":""},{"id":"2124f41d6c","title":"3D Physics Engine Tutorial","url":"https://www.youtube.com/playlist?list=PLEETnX-uPtBXm1KEr_2zQ6K_0hoGH6JJ0","langRaw":"C++","langs":["C++"],"tag":"video"},{"id":"fbbccca984","title":"Let's Make a Physics Engine","url":"https://www.youtube.com/playlist?list=PLSlpr6o9vURwq3oxVZSimY8iC-cdd3kIs","langRaw":"C#","langs":["C#"],"tag":"video"},{"id":"a31277337d","title":"How Physics Engines Work","url":"http://buildnewgames.com/gamephysics/","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"a77be73f16","title":"Broad Phase Collision Detection Using Spatial Partitioning","url":"http://buildnewgames.com/broad-phase-collision-detection/","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"72fd88317c","title":"Build a simple 2D physics engine for JavaScript games","url":"https://developer.ibm.com/tutorials/wa-build2dphysicsengine/?mhsrc=ibmsearch_a&mhq=2dphysic","langRaw":"JavaScript","langs":["JavaScript"],"tag":""}],"domain":"graphics","domainName":"Đồ họa, Game & Mô phỏng","tagline":"Động lực học vật rắn, tích phân thời gian cố định, phát hiện va chạm (Broad/Narrow) và giải ràng buộc.","pillarIds":["phy-p1","phy-p2","phy-p3","phy-p4","phy-p5"]},{"name":"Processor","slug":"processor","readmeAnchor":"build-your-own-processor","items":[{"id":"98487c1686","title":"From Blinker to RISC-V","url":"https://github.com/BrunoLevy/learn-fpga/tree/master/FemtoRV/TUTORIALS/FROM_BLINKER_TO_RISCV","langRaw":"Verilog","langs":["Verilog"],"tag":""}],"domain":"systems","domainName":"Hệ thống, OS & Phần cứng","tagline":"Từ cổng logic cơ bản đến kiến trúc CPU RISC-V hoàn chỉnh trên phần cứng mô phỏng/FPGA.","pillarIds":["cpu-p1","cpu-p2","cpu-p3","cpu-p4","cpu-p5"]},{"name":"Programming Language","slug":"programming-language","readmeAnchor":"build-your-own-programming-language","items":[{"id":"f2fbbd873b","title":"mal - Make a Lisp","url":"https://github.com/kanaka/mal#mal---make-a-lisp","langRaw":"(any)","langs":["(any)"],"tag":""},{"id":"891597ded7","title":"Jonesforth","url":"https://github.com/nornagon/jonesforth/blob/master/jonesforth.S","langRaw":"Assembly","langs":["Assembly"],"tag":""},{"id":"06c871ed6f","title":"Baby's First Garbage Collector","url":"http://journal.stuffwithstuff.com/2013/12/08/babys-first-garbage-collector/","langRaw":"C","langs":["C"],"tag":""},{"id":"9cb3c5f1e9","title":"Build Your Own Lisp: Learn C and build your own programming language in 1000 lines of code","url":"http://www.buildyourownlisp.com/","langRaw":"C","langs":["C"],"tag":""},{"id":"c0529276d0","title":"Writing a Simple Garbage Collector in C","url":"http://maplant.com/gc.html","langRaw":"C","langs":["C"],"tag":""},{"id":"0f3cf77566","title":"C interpreter that interprets itself.","url":"https://github.com/lotabout/write-a-C-interpreter","langRaw":"C","langs":["C"],"tag":""},{"id":"41517fa046","title":"A C & x86 version of the \"Let's Build a Compiler\" by Jack Crenshaw","url":"https://github.com/lotabout/Let-s-build-a-compiler","langRaw":"C","langs":["C"],"tag":""},{"id":"a6a6d60699","title":"Crafting Interpreters: A Bytecode Virtual Machine","url":"http://craftinginterpreters.com/a-bytecode-virtual-machine.html","langRaw":"C","langs":["C"],"tag":""},{"id":"29e4faedf7","title":"A journey explaining how to build a compiler from scratch","url":"https://github.com/DoctorWkt/acwj","langRaw":"C","langs":["C"],"tag":""},{"id":"7109022708","title":"Compiling a Lisp (Lisp compiler to x86-64 machine code)","url":"https://bernsteinbear.com/blog/compiling-a-lisp-0/","langRaw":"C","langs":["C"],"tag":""},{"id":"98d01b0f11","title":"Writing Your Own Toy Compiler Using Flex","url":"https://gnuu.org/2009/09/18/writing-your-own-toy-compiler/","langRaw":"C++","langs":["C++"],"tag":""},{"id":"bd18ccb2cd","title":"How to Create a Compiler","url":"https://www.youtube.com/watch?v=eF9qWbuQLuw","langRaw":"C++","langs":["C++"],"tag":"video"},{"id":"8dfabf3730","title":"Kaleidoscope: Implementing a Language with LLVM","url":"https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/index.html","langRaw":"C++","langs":["C++"],"tag":""},{"id":"a9f58af4eb","title":"How I wrote my own \"proper\" programming language in OCaml and C++","url":"https://mukulrathi.com/create-your-own-programming-language/intro-to-compiler/","langRaw":"C++ & OCaml","langs":["C++","OCaml"],"tag":""},{"id":"554aa18a89","title":"Understanding Parser Combinators","url":"https://fsharpforfunandprofit.com/posts/understanding-parser-combinators/","langRaw":"F#","langs":["F#"],"tag":""},{"id":"ad22d7825f","title":"Demystifying compilers by writing your own","url":"https://www.youtube.com/watch?v=zMJYoYwOCd4","langRaw":"Elixir","langs":["Elixir"],"tag":"video"},{"id":"01e41eaf21","title":"The Super Tiny Compiler","url":"https://github.com/hazbo/the-super-tiny-compiler","langRaw":"Go","langs":["Go"],"tag":""},{"id":"76385fc34a","title":"Lexical Scanning in Go","url":"https://www.youtube.com/watch?v=HxaD_trXwRE","langRaw":"Go","langs":["Go"],"tag":"video"},{"id":"8ee5133636","title":"Let's Build a Compiler","url":"https://g-ford.github.io/cradle/","langRaw":"Haskell","langs":["Haskell"],"tag":""},{"id":"92f6f36514","title":"Write You a Haskell","url":"https://web.archive.org/web/2020/https://dev.stephendiehl.com/fun/","langRaw":"Haskell","langs":["Haskell"],"tag":""},{"id":"fb5c4e6f19","title":"Write Yourself a Scheme in 48 Hours","url":"https://en.wikibooks.org/wiki/Write_Yourself_a_Scheme_in_48_Hours","langRaw":"Haskell","langs":["Haskell"],"tag":""},{"id":"b2352cbae6","title":"Write You A Scheme","url":"https://www.wespiser.com/writings/wyas/home.html","langRaw":"Haskell","langs":["Haskell"],"tag":""},{"id":"18da17c362","title":"Crafting Interpreters: A Tree-Walk Interpreter","url":"http://craftinginterpreters.com/a-tree-walk-interpreter.html","langRaw":"Java","langs":["Java"],"tag":""},{"id":"49e60e6c62","title":"Creating JVM Language","url":"http://jakubdziworski.github.io/categories.html#Enkel-ref","langRaw":"Java","langs":["Java"],"tag":""},{"id":"5ca0640ac2","title":"The Super Tiny Compiler","url":"https://github.com/jamiebuilds/the-super-tiny-compiler","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"45f3261d04","title":"The Super Tiny Interpreter","url":"https://github.com/keyz/the-super-tiny-interpreter","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"4bfb1f45c6","title":"Little Lisp interpreter","url":"https://maryrosecook.com/blog/post/little-lisp-interpreter","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"1159fb9606","title":"How to implement a programming language in JavaScript","url":"http://lisperator.net/pltut/","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"1c9e606553","title":"Let’s go write a Lisp","url":"https://idiocy.org/lets-go-write-a-lisp/part-1.html","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"d26f1b650e","title":"Writing a C Compiler","url":"https://norasandler.com/2017/11/29/Write-a-Compiler.html","langRaw":"OCaml","langs":["OCaml"],"tag":""},{"id":"f26edd448e","title":"Writing a Lisp, the series","url":"https://bernsteinbear.com/blog/lisp/","langRaw":"OCaml","langs":["OCaml"],"tag":""},{"id":"d64a8e2748","title":"Let's Build a Compiler","url":"https://compilers.iecc.com/crenshaw/","langRaw":"Pascal","langs":["Pascal"],"tag":""},{"id":"b47564f444","title":"A Python Interpreter Written in Python","url":"http://aosabook.org/en/500L/a-python-interpreter-written-in-python.html","langRaw":"Python","langs":["Python"],"tag":""},{"id":"528115b007","title":"lisp.py: Make your own Lisp interpreter","url":"http://khamidou.com/compilers/lisp.py/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"1a92be8b61","title":"How to Write a Lisp Interpreter in Python","url":"http://norvig.com/lispy.html","langRaw":"Python","langs":["Python"],"tag":""},{"id":"8c243dec6b","title":"Let’s Build A Simple Interpreter","url":"https://ruslanspivak.com/lsbasi-part1/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"857dc21de8","title":"Make Your Own Simple Interpreted Programming Language","url":"https://www.youtube.com/watch?v=dj9CBS3ikGA&list=PLZQftyCk7_SdoVexSmwy_tBgs7P0b97yD&index=1","langRaw":"Python","langs":["Python"],"tag":"video"},{"id":"cf0125266e","title":"From Source Code To Machine Code: Build Your Own Compiler From Scratch","url":"https://build-your-own.org/compiler/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"26855e6926","title":"Beautiful Racket: How to make your own programming languages with Racket","url":"https://beautifulracket.com/","langRaw":"Racket","langs":["Racket"],"tag":""},{"id":"0686c6d6a2","title":"A Compiler From Scratch","url":"https://www.destroyallsoftware.com/screencasts/catalog/a-compiler-from-scratch","langRaw":"Ruby","langs":["Ruby"],"tag":""},{"id":"5cff5339b0","title":"Markdown compiler from scratch in Ruby","url":"https://blog.beezwax.net/2017/07/07/writing-a-markdown-compiler/","langRaw":"Ruby","langs":["Ruby"],"tag":""},{"id":"dd17bb0628","title":"Learning Parser Combinators With Rust","url":"https://bodil.lol/parser-combinators/","langRaw":"Rust","langs":["Rust"],"tag":""},{"id":"fd75eca642","title":"Building a LISP from scratch with Swift","url":"https://www.uraimo.com/2017/02/05/building-a-lisp-from-scratch-with-swift/","langRaw":"Swift","langs":["Swift"],"tag":""},{"id":"c5c1e11ea0","title":"Build your own WebAssembly Compiler","url":"https://blog.scottlogic.com/2019/05/17/webassembly-compiler.html","langRaw":"TypeScript","langs":["TypeScript"],"tag":""}],"domain":"lang","domainName":"Ngôn ngữ & Trình biên dịch","tagline":"Lexer, Parser (AST), Kiểm tra kiểu, Tree-Walk Interpreter vs Bytecode VM, Compiler & Garbage Collection.","pillarIds":["pl-p1","pl-p2","pl-p3","pl-p4","pl-p5"]},{"name":"Regex Engine","slug":"regex-engine","readmeAnchor":"build-your-own-regex-engine","items":[{"id":"4138dc90b2","title":"A Regular Expression Matcher","url":"https://www.cs.princeton.edu/courses/archive/spr09/cos333/beautiful.html","langRaw":"C","langs":["C"],"tag":""},{"id":"d386431bf9","title":"Regular Expression Matching Can Be Simple And Fast","url":"https://swtch.com/~rsc/regexp/regexp1.html","langRaw":"C","langs":["C"],"tag":""},{"id":"6661125521","title":"How to build a regex engine from scratch","url":"https://rhaeguard.github.io/posts/regex","langRaw":"Go","langs":["Go"],"tag":""},{"id":"f5f93220fc","title":"Build a Regex Engine in Less than 40 Lines of Code","url":"https://nickdrane.com/build-your-own-regex/","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"bd7f9007c3","title":"How to implement regular expressions in functional javascript using derivatives","url":"http://dpk.io/dregs/toydregs","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"700c35eeee","title":"Implementing a Regular Expression Engine","url":"https://deniskyashif.com/2019/02/17/implementing-a-regular-expression-engine/","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"0e2fb46a3e","title":"How Regexes Work","url":"https://perl.plover.com/Regex/article.html","langRaw":"Perl","langs":["Perl"],"tag":""},{"id":"2d6c9ffd6b","title":"Build Your Own Regular Expression Engines: Backtracking, NFA, DFA","url":"https://build-your-own.org/b2a/r0_intro","langRaw":"Python","langs":["Python"],"tag":""},{"id":"27bd68244b","title":"No Magic: Regular Expressions","url":"https://rcoh.svbtle.com/no-magic-regular-expressions","langRaw":"Scala","langs":["Scala"],"tag":""}],"domain":"lang","domainName":"Ngôn ngữ & Trình biên dịch","tagline":"Cú pháp biểu thức chính quy, Thompson NFA vs DFA và tránh thảm họa ReDoS (Catastrophic Backtracking).","pillarIds":["rgx-p1","rgx-p2","rgx-p3","rgx-p4","rgx-p5"]},{"name":"Search Engine","slug":"search-engine","readmeAnchor":"build-your-own-search-engine","items":[{"id":"09b75d95a0","title":"How we built the real demo for our fake CSS API client","url":"https://www.algolia.com/blog/engineering/real-demo-fake-css-api-client","langRaw":"CSS","langs":["CSS"],"tag":""},{"id":"b9d7793e01","title":"Build your own Search Engine from Scratch in Java","url":"https://www.0xkishan.com/blogs/build-your-own-search-engine-from-scratch-in-java/","langRaw":"Java","langs":["Java"],"tag":""},{"id":"ee16a0d69f","title":"Building a search engine using Redis and redis-py","url":"http://www.dr-josiah.com/2010/07/building-search-engine-using-redis-and.html","langRaw":"Python","langs":["Python"],"tag":""},{"id":"0bc56250f8","title":"Building a Vector Space Indexing Engine in Python","url":"https://boyter.org/2010/08/build-vector-space-search-engine-python/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"1361ea950e","title":"Building A Python-Based Search Engine","url":"https://www.youtube.com/watch?v=cY7pE7vX6MU","langRaw":"Python","langs":["Python"],"tag":"video"},{"id":"9be111a58e","title":"Making text search learn from feedback","url":"https://medium.com/filament-ai/making-text-search-learn-from-feedback-4fe210fd87b0","langRaw":"Python","langs":["Python"],"tag":""},{"id":"449ae026f3","title":"Finding Important Words in Text Using TF-IDF","url":"https://stevenloria.com/tf-idf/","langRaw":"Python","langs":["Python"],"tag":""}],"domain":"data","domainName":"Dữ liệu, Tìm kiếm & Phân tán","tagline":"Thu thập & chuẩn hóa văn bản, Inverted Index, TF-IDF / BM25 và Vector Space Indexing.","pillarIds":["srch-p1","srch-p2","srch-p3","srch-p4","srch-p5"]},{"name":"Shell","slug":"shell","readmeAnchor":"build-your-own-shell","items":[{"id":"8cf71a8f9b","title":"Tutorial - Write a Shell in C","url":"https://brennan.io/2015/01/16/write-a-shell-in-c/","langRaw":"C","langs":["C"],"tag":""},{"id":"e5f6a98ad0","title":"Let's build a shell!","url":"https://github.com/kamalmarhubi/shell-workshop","langRaw":"C","langs":["C"],"tag":""},{"id":"ad696ed9c9","title":"Writing a UNIX Shell","url":"https://indradhanush.github.io/blog/writing-a-unix-shell-part-1/","langRaw":"C","langs":["C"],"tag":""},{"id":"bffb950efe","title":"Build Your Own Shell","url":"https://github.com/tokenrove/build-your-own-shell","langRaw":"C","langs":["C"],"tag":""},{"id":"80470e3e16","title":"Write a shell in C","url":"https://danishpraka.sh/posts/write-a-shell/","langRaw":"C","langs":["C"],"tag":""},{"id":"84c1789e04","title":"Building a Cross-Platform Shell in C++: What fork() Does That _spawnvp() Can’t","url":"https://medium.com/@wasif.bscs24seecs/building-a-cross-platform-shell-in-c-what-fork-does-that-spawnvp-cant-02913b59d9c7","langRaw":"C++","langs":["C++"],"tag":""},{"id":"d1a3bec602","title":"Writing a simple shell in Go","url":"https://sj14.gitlab.io/post/2018-07-01-go-unix-shell/","langRaw":"Go","langs":["Go"],"tag":""},{"id":"8f9dd4412f","title":"Build Your Own Shell using Rust","url":"https://www.joshmcguigan.com/blog/build-your-own-shell-rust/","langRaw":"Rust","langs":["Rust"],"tag":""}],"domain":"systems","domainName":"Hệ thống, OS & Phần cứng","tagline":"REPL, Parser lệnh, `fork()` + `execve()`, chuyển hướng File Descriptor và đường ống Pipe.","pillarIds":["sh-p1","sh-p2","sh-p3","sh-p4","sh-p5"]},{"name":"Template Engine","slug":"template-engine","readmeAnchor":"build-your-own-template-engine","items":[{"id":"3d43462dfd","title":"JavaScript template engine in just 20 lines","url":"http://krasimirtsonev.com/blog/article/Javascript-template-engine-in-just-20-line","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"b2b0d886c6","title":"Understanding JavaScript Micro-Templating","url":"https://medium.com/wdstack/understanding-javascript-micro-templating-f37a37b3b40e","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"5287a6c75e","title":"Approach: Building a toy template engine in Python","url":"http://alexmic.net/building-a-template-engine/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"f1a1f11f19","title":"A Template Engine","url":"http://aosabook.org/en/500L/a-template-engine.html","langRaw":"Python","langs":["Python"],"tag":""},{"id":"486a47629f","title":"How to write a template engine in less than 30 lines of code","url":"http://bits.citrusbyte.com/how-to-write-a-template-library/","langRaw":"Ruby","langs":["Ruby"],"tag":""}],"domain":"net-web","domainName":"Mạng, Web & Giao diện","tagline":"Biến chuỗi mẫu + dữ liệu thành HTML an toàn: Lexer, biên dịch hàm JS/Python và Auto-Escaping.","pillarIds":["tpl-p1","tpl-p2","tpl-p3","tpl-p4","tpl-p5"]},{"name":"Text Editor","slug":"text-editor","readmeAnchor":"build-your-own-text-editor","items":[{"id":"f5a4ed415f","title":"Build Your Own Text Editor","url":"https://viewsourcecode.org/snaptoken/kilo/","langRaw":"C","langs":["C"],"tag":""},{"id":"c0f50eed19","title":"Designing a Simple Text Editor","url":"http://www.fltk.org/doc-1.1/editor.html","langRaw":"C++","langs":["C++"],"tag":""},{"id":"5dc21a3aa7","title":"Python Tutorial: Make Your Own Text Editor","url":"https://www.youtube.com/watch?v=xqDonHEYPgA","langRaw":"Python","langs":["Python"],"tag":"video"},{"id":"1f1e80917f","title":"Create a Simple Python Text Editor!","url":"http://www.instructables.com/id/Create-a-Simple-Python-Text-Editor/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"975db3fd8d","title":"Build a Collaborative Text Editor Using Rails","url":"https://blog.aha.io/text-editor/","langRaw":"Ruby","langs":["Ruby"],"tag":""},{"id":"c6f82f831b","title":"Hecto: Build your own text editor in Rust","url":"https://philippflenker.com/hecto/","langRaw":"Rust","langs":["Rust"],"tag":""}],"domain":"tools","domainName":"Công cụ & Hệ thống bổ trợ","tagline":"Raw Terminal Mode (ANSI escapes), cấu trúc lưu văn bản (Gap Buffer / Rope / Piece Table), Undo & Syntax Highlight.","pillarIds":["ed-p1","ed-p2","ed-p3","ed-p4","ed-p5"]},{"name":"Visual Recognition System","slug":"visual-recognition-system","readmeAnchor":"build-your-own-visual-recognition-system","items":[{"id":"bb42c3dee4","title":"Developing a License Plate Recognition System with Machine Learning in Python","url":"https://medium.com/devcenter/developing-a-license-plate-recognition-system-with-machine-learning-in-python-787833569ccd","langRaw":"Python","langs":["Python"],"tag":""},{"id":"31bef5dec7","title":"Building a Facial Recognition Pipeline with Deep Learning in Tensorflow","url":"https://hackernoon.com/building-a-facial-recognition-pipeline-with-deep-learning-in-tensorflow-66e7645015b8","langRaw":"Python","langs":["Python"],"tag":""}],"domain":"ai-ml","domainName":"AI, ML & Thị giác","tagline":"Pipeline thị giác máy tính: tiền xử lý ảnh, trích đặc trưng, phân loại, OCR và nhận diện khuôn mặt.","pillarIds":["vis-p1","vis-p2","vis-p3","vis-p4","vis-p5"]},{"name":"Voxel Engine","slug":"voxel-engine","readmeAnchor":"build-your-own-voxel-engine","items":[{"id":"5b7d8c2ef0","title":"Let's Make a Voxel Engine","url":"https://sites.google.com/site/letsmakeavoxelengine/home","langRaw":"C++","langs":["C++"],"tag":""}],"domain":"graphics","domainName":"Đồ họa, Game & Mô phỏng","tagline":"Quản lý thế giới khối lập phương kiểu Minecraft: Chunk, Face Culling, Greedy Meshing & Streaming.","pillarIds":["vox-p1","vox-p2","vox-p3","vox-p4","vox-p5"]},{"name":"Web Browser","slug":"web-browser","readmeAnchor":"build-your-own-web-browser","items":[{"id":"5618a8b95f","title":"Let's build a browser engine","url":"https://limpet.net/mbrubeck/2014/08/08/toy-layout-engine-1.html","langRaw":"Rust","langs":["Rust"],"tag":""},{"id":"44d6aec24c","title":"Browser Engineering","url":"https://browser.engineering","langRaw":"Python","langs":["Python"],"tag":""}],"domain":"net-web","domainName":"Mạng, Web & Giao diện","tagline":"Từ byte HTML/CSS trên mạng đến DOM Tree, Style Tree, Layout Box Model và Paint ra màn hình.","pillarIds":["br-p1","br-p2","br-p3","br-p4","br-p5"]},{"name":"Web Server","slug":"web-server","readmeAnchor":"build-your-own-web-server","items":[{"id":"64e5888d00","title":"Writing a Web Server from Scratch","url":"https://web.archive.org/web/2017/https://www.codeproject.com/Articles/859108/Writing-a-Web-Server-from-Scratch","langRaw":"C#","langs":["C#"],"tag":""},{"id":"fd019c6721","title":"Build Your Own Web Server From Scratch In JavaScript","url":"https://build-your-own.org/webserver/","langRaw":"Node.js","langs":["Node.js"],"tag":""},{"id":"4850438ff9","title":"Let's code a web server from scratch with NodeJS Streams","url":"https://www.codementor.io/@ziad-saab/let-s-code-a-web-server-from-scratch-with-nodejs-streams-h4uc9utji","langRaw":"Node.js","langs":["Node.js"],"tag":""},{"id":"374df8a356","title":"lets-build-express","url":"https://github.com/antsmartian/lets-build-express","langRaw":"Node.js","langs":["Node.js"],"tag":""},{"id":"c30e7e8503","title":"Writing a webserver in pure PHP","url":"http://station.clancats.com/writing-a-webserver-in-pure-php/","langRaw":"PHP","langs":["PHP"],"tag":""},{"id":"cc673b03e1","title":"A Simple Web Server","url":"http://aosabook.org/en/500L/a-simple-web-server.html","langRaw":"Python","langs":["Python"],"tag":""},{"id":"8f005438c4","title":"Let’s Build A Web Server.","url":"https://ruslanspivak.com/lsbaws-part1/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"39e922dbe8","title":"Web application from scratch","url":"https://defn.io/2018/02/25/web-app-from-scratch-01/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"75a8a7fa49","title":"Building a basic HTTP Server from scratch in Python","url":"http://joaoventura.net/blog/2017/python-webserver/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"76be137359","title":"Implementing a RESTful Web API with Python & Flask","url":"http://blog.luisrei.com/articles/flaskrest.html","langRaw":"Python","langs":["Python"],"tag":""},{"id":"c567d999f4","title":"Building a simple websockets server from scratch in Ruby","url":"http://blog.honeybadger.io/building-a-simple-websockets-server-from-scratch-in-ruby/","langRaw":"Ruby","langs":["Ruby"],"tag":""}],"domain":"net-web","domainName":"Mạng, Web & Giao diện","tagline":"HTTP Request/Response Parsing, Routing, Middleware, Keep-Alive, Streams & WebSockets.","pillarIds":["ws-p1","ws-p2","ws-p3","ws-p4","ws-p5"]},{"name":"Uncategorized","slug":"uncategorized","readmeAnchor":"uncategorized","items":[{"id":"e6781c66d1","title":"From NAND to Tetris: Building a Modern Computer From First Principles","url":"http://nand2tetris.org/","langRaw":"(any)","langs":["(any)"],"tag":""},{"id":"d87a2c6b97","title":"build-your-own-x-vibe-coding: BYOX-style tutorials adapted for vibe coding","url":"https://github.com/inFaaa/build-your-own-x-vibe-coding","langRaw":"(any)","langs":["(any)"],"tag":""},{"id":"96fab2d56d","title":"The Same-Origin Policy","url":"http://aosabook.org/en/500L/the-same-origin-policy.html","langRaw":"Alloy","langs":["Alloy"],"tag":""},{"id":"99fc64d496","title":"How to Write a Video Player in Less Than 1000 Lines","url":"http://dranger.com/ffmpeg/ffmpeg.html","langRaw":"C","langs":["C"],"tag":""},{"id":"b5957dc261","title":"Learn how to write a hash table in C","url":"https://github.com/jamesroutley/write-a-hash-table","langRaw":"C","langs":["C"],"tag":""},{"id":"d5cfc3c3f6","title":"The very basics of a terminal emulator","url":"https://www.uninformativ.de/blog/postings/2018-02-24/0/POSTING-en.html","langRaw":"C","langs":["C"],"tag":""},{"id":"58604ed63a","title":"Write a System Call","url":"https://brennan.io/2016/11/14/kernel-dev-ep3/","langRaw":"C","langs":["C"],"tag":""},{"id":"f7a15cde0f","title":"Sol - An MQTT broker from scratch","url":"https://codepr.github.io/posts/sol-mqtt-broker","langRaw":"C","langs":["C"],"tag":""},{"id":"af77383f5b","title":"Build your own VR headset for $200","url":"https://github.com/relativty/Relativty","langRaw":"C++","langs":["C++"],"tag":""},{"id":"d8f509e7d2","title":"How X Window Managers work and how to write one","url":"https://jichu4n.com/posts/how-x-window-managers-work-and-how-to-write-one-part-i/","langRaw":"C++","langs":["C++"],"tag":""},{"id":"899cddcb01","title":"Writing a Linux Debugger","url":"https://blog.tartanllama.xyz/writing-a-linux-debugger-setup/","langRaw":"C++","langs":["C++"],"tag":""},{"id":"4741b0bd42","title":"How a 64k intro is made","url":"http://www.lofibucket.com/articles/64k_intro.html","langRaw":"C++","langs":["C++"],"tag":""},{"id":"52d279c422","title":"Make your own Game Engine","url":"https://www.youtube.com/playlist?list=PLlrATfBNZ98dC-V-N3m0Go4deliWHPFwT","langRaw":"C++","langs":["C++"],"tag":""},{"id":"a4f5a9cdc9","title":"C# Networking: Create a TCP chater server, TCP games, UDP Pong and more","url":"https://16bpp.net/tutorials/csharp-networking","langRaw":"C#","langs":["C#"],"tag":""},{"id":"8543d7808d","title":"Loading and rendering 3D skeletal animations from scratch in C# and GLSL","url":"https://www.seanjoflynn.com/research/skeletal-animation.html","langRaw":"C#","langs":["C#"],"tag":""},{"id":"cc542b1b3f","title":"Building a spell-checker","url":"https://bernhardwenzel.com/articles/clojure-spellchecker/","langRaw":"Clojure","langs":["Clojure"],"tag":""},{"id":"c900a0b54a","title":"Build A Simple Terminal Emulator In 100 Lines of Golang","url":"https://ishuah.com/2021/03/10/build-a-terminal-emulator-in-100-lines-of-go/","langRaw":"Go","langs":["Go"],"tag":""},{"id":"b46d73f57e","title":"Let's Create a Simple Load Balancer","url":"https://kasvith.me/posts/lets-create-a-simple-lb-go/","langRaw":"Go","langs":["Go"],"tag":""},{"id":"194185e73b","title":"Video Encoding from Scratch","url":"https://github.com/kevmo314/codec-from-scratch","langRaw":"Go","langs":["Go"],"tag":""},{"id":"9d57d8cb99","title":"Building an HTTP Server From Scratch using TCP","url":"https://medium.com/@devdhanadiya07/building-http-from-scratch-using-tcp-f21fbe46fd5b","langRaw":"Go","langs":["Go"],"tag":""},{"id":"da45b1fb24","title":"How to Build an Android Reddit App","url":"https://www.youtube.com/playlist?list=PLgCYzUzKIBE9HUJU-upNvl3TRVAo9W47y","langRaw":"Java","langs":["Java"],"tag":"video"},{"id":"3549c4ab4c","title":"Build Your Own Module Bundler - Minipack","url":"https://github.com/ronami/minipack","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"ac713b569a","title":"Learn JavaScript Promises by Building a Promise from Scratch","url":"https://levelup.gitconnected.com/understand-javascript-promises-by-building-a-promise-from-scratch-84c0fd855720","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"354989c534","title":"Implementing promises from scratch (TDD way)","url":"https://www.mauriciopoppe.com/notes/computer-science/computation/promises/","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"a97625ffc1","title":"Implement your own — call(), apply() and bind() method in JavaScript","url":"https://blog.usejournal.com/implement-your-own-call-apply-and-bind-method-in-javascript-42cc85dba1b","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"79484095c0","title":"JavaScript Algorithms and Data Structures","url":"https://github.com/trekhleb/javascript-algorithms","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"5acf3daac0","title":"Build a ride hailing app with React Native","url":"https://pusher.com/tutorials/ride-hailing-react-native","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"56291474ec","title":"Build Your Own AdBlocker in (Literally) 10 Minutes","url":"https://levelup.gitconnected.com/building-your-own-adblocker-in-literally-10-minutes-1eec093b04cd","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"f34592c63e","title":"Creating a WebSocket server using only the RFC doc (Part 1): Handshakes","url":"https://medium.com/@ahanshankar/creating-a-websocket-server-using-only-the-rfc-doc-part-1-handshakes-6cbbe16552e5","langRaw":"JavaScript","langs":["JavaScript"],"tag":""},{"id":"aa87253063","title":"Build Your Own Cache","url":"https://github.com/kezhenxu94/cache-lite","langRaw":"Kotlin","langs":["Kotlin"],"tag":""},{"id":"78a886d99a","title":"Building a CDN from Scratch to Learn about CDN","url":"https://github.com/leandromoreira/cdn-up-and-running","langRaw":"Lua","langs":["Lua"],"tag":""},{"id":"496f3b7222","title":"Writing a Redis Protocol Parser","url":"https://xmonader.github.io/nimdays/day12_resp.html","langRaw":"Nim","langs":["Nim"],"tag":""},{"id":"8f3f7fcc48","title":"Writing a Build system","url":"https://xmonader.github.io/nimdays/day11_buildsystem.html","langRaw":"Nim","langs":["Nim"],"tag":""},{"id":"05f8436a60","title":"Writing a MiniTest Framework","url":"https://xmonader.github.io/nimdays/day08_minitest.html","langRaw":"Nim","langs":["Nim"],"tag":""},{"id":"ae31053963","title":"Writing a DMIDecode Parser","url":"https://xmonader.github.io/nimdays/day01_dmidecode.html","langRaw":"Nim","langs":["Nim"],"tag":""},{"id":"0f8d16eb4f","title":"Writing a INI Parser","url":"https://xmonader.github.io/nimdays/day05_iniparser.html","langRaw":"Nim","langs":["Nim"],"tag":""},{"id":"e0e862cdee","title":"Writing a Link Checker","url":"https://xmonader.github.io/nimdays/day04_asynclinkschecker.html","langRaw":"Nim","langs":["Nim"],"tag":""},{"id":"7928dade41","title":"Writing a URL Shortening Service","url":"https://xmonader.github.io/nimdays/day07_shorturl.html","langRaw":"Nim","langs":["Nim"],"tag":""},{"id":"d2df3f7193","title":"Build a static site generator in 40 lines with Node.js","url":"https://www.webdevdrops.com/en/build-static-site-generator-nodejs-8969ebe34b22/","langRaw":"Node.js","langs":["Node.js"],"tag":""},{"id":"0aed353035","title":"Building A Simple Single Sign On(SSO) Server And Solution From Scratch In Node.js.","url":"https://codeburst.io/building-a-simple-single-sign-on-sso-server-and-solution-from-scratch-in-node-js-ea6ee5fdf340","langRaw":"Node.js","langs":["Node.js"],"tag":""},{"id":"e0b9c70684","title":"How to create a real-world Node CLI app with Node","url":"https://medium.freecodecamp.org/how-to-create-a-real-world-node-cli-app-with-node-391b727bbed3","langRaw":"Node.js","langs":["Node.js"],"tag":""},{"id":"5f5496bbdb","title":"Build a DNS Server in Node.js","url":"https://engineerhead.github.io/dns-server/","langRaw":"Node.js","langs":["Node.js"],"tag":""},{"id":"50792274a6","title":"Build a Synchronization Engine with Node.js and Y.js","url":"https://greenvitriol.com/posts/sync-engine-for-everyone","langRaw":"Node.js","langs":["Node.js"],"tag":""},{"id":"041151f5b0","title":"Write your own MVC from scratch in PHP","url":"https://chaitya62.github.io/2018/04/29/Writing-your-own-MVC-from-Scratch-in-PHP.html","langRaw":"PHP","langs":["PHP"],"tag":""},{"id":"ac0c047401","title":"Make your own blog","url":"https://web.archive.org/web/20260829062331/https://ilovephp.jondh.me.uk/en/tutorial/make-your-own-blog","langRaw":"PHP","langs":["PHP"],"tag":""},{"id":"ace98afb80","title":"Modern PHP Without a Framework","url":"https://kevinsmith.io/modern-php-without-a-framework","langRaw":"PHP","langs":["PHP"],"tag":""},{"id":"bb177c1ad3","title":"Code a Web Search Engine in PHP","url":"https://boyter.org/2013/01/code-for-a-search-engine-in-php-part-1/","langRaw":"PHP","langs":["PHP"],"tag":""},{"id":"f11662896c","title":"Build a Deep Learning Library","url":"https://www.youtube.com/watch?v=o64FV-ez6Gw","langRaw":"Python","langs":["Python"],"tag":"video"},{"id":"8e6c60ae48","title":"How to Build a Kick-Ass Mobile Document Scanner in Just 5 Minutes","url":"https://www.pyimagesearch.com/2014/09/01/build-kick-ass-mobile-document-scanner-just-5-minutes/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"27dc6bc9cc","title":"Continuous Integration System","url":"http://aosabook.org/en/500L/a-continuous-integration-system.html","langRaw":"Python","langs":["Python"],"tag":""},{"id":"5c4985b8bc","title":"Recommender Systems in Python: Beginner Tutorial","url":"https://www.datacamp.com/community/tutorials/recommender-systems-python","langRaw":"Python","langs":["Python"],"tag":""},{"id":"bf8a07b34d","title":"Write SMS-spam detector with Scikit-learn","url":"https://medium.com/@kopilov.vlad/detect-sms-spam-in-kaggle-with-scikit-learn-5f6afa7a3ca2","langRaw":"Python","langs":["Python"],"tag":""},{"id":"09382c752b","title":"A Simple Content-Based Recommendation Engine in Python","url":"http://blog.untrod.com/2016/06/simple-similar-products-recommendation-engine-in-python.html","langRaw":"Python","langs":["Python"],"tag":""},{"id":"2925937301","title":"Stock Market Predictions with LSTM in Python","url":"https://www.datacamp.com/community/tutorials/lstm-python-stock-market","langRaw":"Python","langs":["Python"],"tag":""},{"id":"0a29865959","title":"Building a simple Generative Adversarial Network (GAN) using Tensorflow","url":"https://blog.paperspace.com/implementing-gans-in-tensorflow/","langRaw":"Python","langs":["Python"],"tag":""},{"id":"2feb7a704e","title":"Learn ML Algorithms by coding: Decision Trees","url":"https://lethalbrains.com/learn-ml-algorithms-by-coding-decision-trees-439ac503c9a4","langRaw":"Python","langs":["Python"],"tag":""},{"id":"28d4d80dfe","title":"JSON Decoding Algorithm","url":"https://github.com/cheery/json-algorithm","langRaw":"Python","langs":["Python"],"tag":""},{"id":"e000283d8c","title":"Build your own Git plugin with python","url":"https://joshburns-xyz.vercel.app/posts/build-your-own-git-plugin","langRaw":"Python","langs":["Python"],"tag":""},{"id":"dd8d7a8803","title":"A Pedometer in the Real World","url":"http://aosabook.org/en/500L/a-pedometer-in-the-real-world.html","langRaw":"Ruby","langs":["Ruby"],"tag":""},{"id":"793f8fd755","title":"Creating a Linux Desktop application with Ruby","url":"https://iridakos.com/tutorials/2018/01/25/creating-a-gtk-todo-application-with-ruby","langRaw":"Ruby","langs":["Ruby"],"tag":""},{"id":"ab510743e0","title":"Building a DNS server in Rust","url":"https://github.com/EmilHernvall/dnsguide/blob/master/README.md","langRaw":"Rust","langs":["Rust"],"tag":""},{"id":"6f44f53c4f","title":"Writing Scalable Chat Service from Scratch","url":"https://nbaksalyar.github.io/2015/07/10/writing-chat-in-rust.html","langRaw":"Rust","langs":["Rust"],"tag":""},{"id":"f95672230b","title":"WebGL + Rust: Basic Water Tutorial","url":"https://www.chinedufn.com/3d-webgl-basic-water-tutorial/","langRaw":"Rust","langs":["Rust"],"tag":""},{"id":"ba4201ae54","title":"Tiny Package Manager: Learn how npm or Yarn works","url":"https://github.com/g-plane/tiny-package-manager","langRaw":"TypeScript","langs":["TypeScript"],"tag":""}],"domain":"tools","domainName":"Công cụ & Hệ thống bổ trợ","tagline":"Các mảnh ghép nền tảng thiết yếu: Hash Table, Video/Audio Player, Load Balancer, DNS, Debugger, CI, SSO & Terminal.","pillarIds":["unc-p1","unc-p2","unc-p3","unc-p4","unc-p5"]}]}</script>
+  <script>
+    (() => {
+      const STORAGE_KEY = "byox_tracker_v1";
+      const CONCEPTS_KEY = "byox_concepts_v1";
+      const AIMODEL_KEY = "byox_aimodel_lessons_v1";
+      const THEME_KEY = "byox-color-scheme";
+      const PAYLOAD = JSON.parse(document.getElementById("byox-data").textContent);
+      const DOMAINS = PAYLOAD.domains;
+      const CATEGORIES = PAYLOAD.categories;
+      const TOTAL_ITEMS = CATEGORIES.reduce((sum, c) => sum + c.items.length, 0);
+      const TOTAL_PILLARS = CATEGORIES.reduce((sum, c) => sum + c.pillarIds.length, 0);
+
+      const ITEM_INDEX = new Map();
+      const LANG_COUNTS = new Map();
+      for (const cat of CATEGORIES) {
+        for (const item of cat.items) {
+          ITEM_INDEX.set(item.id, { cat, item });
+          for (const lang of item.langs) {
+            LANG_COUNTS.set(lang, (LANG_COUNTS.get(lang) || 0) + 1);
+          }
+        }
+      }
+
+      let state = loadState();
+      let conceptState = loadJsonSafe(CONCEPTS_KEY, { version: 1, pillars: {} });
+      let aiModelState = loadJsonSafe(AIMODEL_KEY, { version: 1, lessons: {} });
+      const filters = {
+        query: "",
+        status: "",
+        lang: "",
+        tag: "",
+        domain: "",
+        category: ""
+      };
+      let editingId = null;
+
+      // DOM refs
+      const container = document.getElementById("categories-container");
+      const navList = document.getElementById("cat-nav-list");
+      const mobileCatJump = document.getElementById("mobile-cat-jump");
+      const clearCatFilterBtn = document.getElementById("clear-cat-filter");
+      const searchInput = document.getElementById("search-input");
+      const langFilter = document.getElementById("lang-filter");
+      const tagFilter = document.getElementById("tag-filter");
+      const domainPillsContainer = document.getElementById("domain-pills");
+      const statusPills = document.querySelectorAll(".status-pill");
+      const matchCountEl = document.getElementById("match-count");
+      const emptyStateEl = document.getElementById("empty-state");
+      const toggleAllBtn = document.getElementById("toggle-all-btn");
+      const noteDialog = document.getElementById("note-dialog");
+      const resetDialog = document.getElementById("reset-dialog");
+      const toastEl = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2600);
+      }
+
+      function loadJsonSafe(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") return parsed;
+        } catch {}
+        return fallback;
+      }
+
+      function loadState() {
+        const parsed = loadJsonSafe(STORAGE_KEY, null);
+        if (parsed && parsed.items && typeof parsed.items === "object") {
+          return { version: 1, items: parsed.items };
+        }
+        return { version: 1, items: {} };
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          showToast("Không thể ghi vào localStorage (chế độ riêng tư hoặc đầy bộ nhớ).");
+        }
+      }
+
+      function getEntry(id) {
+        return state.items[id] || { status: "todo", note: "", repoUrl: "" };
+      }
+
+      function setEntry(id, patch) {
+        const prev = getEntry(id);
+        const next = {
+          status: patch.status !== undefined ? patch.status : (prev.status || "todo"),
+          note: patch.note !== undefined ? patch.note.trim() : (prev.note || ""),
+          repoUrl: patch.repoUrl !== undefined ? patch.repoUrl.trim() : (prev.repoUrl || ""),
+          updatedAt: new Date().toISOString()
+        };
+        if (next.status === "todo" && !next.note && !next.repoUrl) {
+          delete state.items[id];
+        } else {
+          state.items[id] = next;
+        }
+        saveState();
+      }
+
+      // Theme toggle (exact two-state model)
+      const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+      const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function getSystemScheme() {
+        return darkMedia.matches ? "dark" : "light";
+      }
+
+      function getRenderedScheme() {
+        const c = colorSchemeMeta.content;
+        if (c === "dark" || c === "light") return c;
+        return getSystemScheme();
+      }
+
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const target = getRenderedScheme() === "dark" ? "light" : "dark";
+        if (target === getSystemScheme()) {
+          try { localStorage.removeItem(THEME_KEY); } catch {}
+          colorSchemeMeta.content = "light dark";
+        } else {
+          try { localStorage.setItem(THEME_KEY, target); } catch {}
+          colorSchemeMeta.content = target;
+        }
+      });
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === THEME_KEY) {
+          colorSchemeMeta.content = (e.newValue === "light" || e.newValue === "dark") ? e.newValue : "light dark";
+        }
+        if (e.key === STORAGE_KEY) {
+          state = loadState();
+          refreshAllUI();
+        }
+        if (e.key === CONCEPTS_KEY) {
+          conceptState = loadJsonSafe(CONCEPTS_KEY, { version: 1, pillars: {} });
+          refreshAllUI();
+        }
+        if (e.key === AIMODEL_KEY) {
+          aiModelState = loadJsonSafe(AIMODEL_KEY, { version: 1, lessons: {} });
+          refreshAllUI();
+        }
+      });
+
+      // Populate domain pills
+      for (const dom of DOMAINS) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn domain-pill";
+        btn.dataset.domain = dom.id;
+        btn.setAttribute("aria-pressed", "false");
+        btn.textContent = dom.name;
+        domainPillsContainer.appendChild(btn);
+      }
+      const domainPills = document.querySelectorAll(".domain-pill");
+      domainPills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filters.domain = btn.dataset.domain;
+          domainPills.forEach((p) => p.setAttribute("aria-pressed", String(p === btn)));
+          applyFilters();
+        });
+      });
+
+      // Populate language dropdown sorted by count desc
+      const sortedLangs = Array.from(LANG_COUNTS.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      for (const [lang, count] of sortedLangs) {
+        const opt = document.createElement("option");
+        opt.value = lang;
+        opt.textContent = `${lang} (${count})`;
+        langFilter.appendChild(opt);
+      }
+
+      // Build Sidebar + Mobile Select + Categories DOM once
+      const hashSlug = location.hash.replace(/^#/, "").toLowerCase();
+      const catEls = new Map();
+      const navEls = new Map();
+      const itemEls = new Map();
+
+      CATEGORIES.forEach((cat, idx) => {
+        // Sidebar nav item
+        const li = document.createElement("li");
+        const navBtn = document.createElement("button");
+        navBtn.type = "button";
+        navBtn.className = "cat-nav-btn";
+        navBtn.dataset.slug = cat.slug;
+        navBtn.innerHTML = `<span class="cat-nav-name"></span><span class="cat-nav-count mono"></span>`;
+        navBtn.querySelector(".cat-nav-name").textContent = cat.name;
+        navBtn.addEventListener("click", () => {
+          filters.category = filters.category === cat.slug ? "" : cat.slug;
+          mobileCatJump.value = filters.category;
+          applyFilters();
+          const targetDetails = catEls.get(cat.slug)?.details;
+          if (targetDetails && filters.category) {
+            targetDetails.open = true;
+            targetDetails.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+        li.appendChild(navBtn);
+        navList.appendChild(li);
+        navEls.set(cat.slug, { btn: navBtn, countEl: navBtn.querySelector(".cat-nav-count") });
+
+        // Mobile select option
+        const opt = document.createElement("option");
+        opt.value = cat.slug;
+        opt.textContent = `${cat.name} (${cat.items.length})`;
+        mobileCatJump.appendChild(opt);
+
+        // Details accordion
+        const details = document.createElement("details");
+        details.className = idx >= 6 ? "cat-details deferred-cat" : "cat-details";
+        details.id = cat.slug;
+        details.dataset.slug = cat.slug;
+        if (hashSlug === cat.slug || hashSlug === cat.readmeAnchor || (!hashSlug && cat.slug === "ai-model")) {
+          details.open = true;
+        }
+
+        const summary = document.createElement("summary");
+        summary.className = "cat-summary";
+        summary.innerHTML = `
+          <span class="cat-name"></span>
+          <span class="cat-progress-meta">
+            <span class="concept-pill mono">Hiểu 0/${cat.pillarIds.length}</span>
+            <progress class="cat-mini-bar" max="${cat.items.length}" value="0"></progress>
+            <span class="cat-count mono">0/${cat.items.length}</span>
+          </span>
+        `;
+        summary.querySelector(".cat-name").textContent = cat.name;
+        details.appendChild(summary);
+
+        const body = document.createElement("div");
+        body.className = "cat-body";
+
+        const taglineBar = document.createElement("div");
+        taglineBar.className = "cat-tagline-bar";
+        taglineBar.textContent = `${cat.domainName} · ${cat.tagline}`;
+        body.appendChild(taglineBar);
+
+        const actions = document.createElement("div");
+        actions.className = "cat-actions";
+        const studyHref = cat.slug === "ai-model" ? "./AIModel.html" : `./topic.html?t=${cat.slug}`;
+        const studyLabel = cat.slug === "ai-model" ? "Học kiến thức AI Model (43 bài) →" : "Học kiến thức chủ đề →";
+        const mapHref = cat.slug === "ai-model" ? "./mindmap.html?mode=ai" : `./mindmap.html?mode=all&focus=${cat.slug}`;
+        actions.innerHTML = `
+          <div class="cat-action-btns">
+            <a class="btn-link btn-primary" href="${studyHref}">${studyLabel}</a>
+            <a class="btn-link" href="${mapHref}">Sơ đồ nhánh</a>
+            <button type="button" class="mark-cat-done">Xong cả mục</button>
+            <button type="button" class="clear-cat-done">Bỏ chọn mục</button>
+          </div>
+          <div class="cat-action-btns">
+            ${cat.slug === "ai-model" ? `<a class="btn-link" href="./topic.html?t=ai-model">Tóm tắt 5 trụ cột</a>` : ""}
+            <a class="btn-link" href="https://github.com/codecrafters-io/build-your-own-x#${cat.readmeAnchor}" target="_blank" rel="noopener noreferrer">Xem mục gốc ↗</a>
+          </div>
+        `;
+        actions.querySelector(".mark-cat-done").addEventListener("click", () => {
+          for (const item of cat.items) setEntry(item.id, { status: "done" });
+          refreshAllUI();
+        });
+        actions.querySelector(".clear-cat-done").addEventListener("click", () => {
+          for (const item of cat.items) {
+            if (getEntry(item.id).status !== "todo") setEntry(item.id, { status: "todo" });
+          }
+          refreshAllUI();
+        });
+        body.appendChild(actions);
+
+        const ul = document.createElement("ul");
+        ul.className = "tut-list";
+
+        for (const item of cat.items) {
+          const itemLi = document.createElement("li");
+          itemLi.className = "tut-item";
+          itemLi.dataset.id = item.id;
+
+          const checkLabel = document.createElement("label");
+          checkLabel.className = "tut-check-wrap";
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.className = "tut-check";
+          checkbox.setAttribute("aria-label", `Đánh dấu hoàn thành: ${item.title}`);
+          const checkBoxFallback = document.createElement("span");
+          checkBoxFallback.className = "check-box";
+          checkBoxFallback.setAttribute("aria-hidden", "true");
+          checkLabel.appendChild(checkbox);
+          checkLabel.appendChild(checkBoxFallback);
+
+          checkbox.addEventListener("change", () => {
+            setEntry(item.id, { status: checkbox.checked ? "done" : "todo" });
+            refreshAllUI();
+          });
+
+          const mainDiv = document.createElement("div");
+          mainDiv.className = "tut-main";
+
+          const titleRow = document.createElement("div");
+          titleRow.className = "tut-title-row";
+          const link = document.createElement("a");
+          link.className = "tut-link";
+          link.href = item.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = item.title;
+          titleRow.appendChild(link);
+          mainDiv.appendChild(titleRow);
+
+          const badgesDiv = document.createElement("div");
+          badgesDiv.className = "badges";
+          for (const lang of item.langs) {
+            const langBtn = document.createElement("button");
+            langBtn.type = "button";
+            langBtn.className = "lang-pill";
+            langBtn.textContent = lang;
+            langBtn.title = `Lọc theo ${lang}`;
+            langBtn.addEventListener("click", () => {
+              filters.lang = filters.lang === lang ? "" : lang;
+              langFilter.value = filters.lang;
+              applyFilters();
+            });
+            badgesDiv.appendChild(langBtn);
+          }
+          if (item.tag) {
+            const tagSpan = document.createElement("span");
+            tagSpan.className = "tag-badge mono";
+            tagSpan.textContent = item.tag;
+            badgesDiv.appendChild(tagSpan);
+          }
+          mainDiv.appendChild(badgesDiv);
+
+          const notePreview = document.createElement("div");
+          notePreview.className = "tut-note-preview";
+          notePreview.hidden = true;
+          mainDiv.appendChild(notePreview);
+
+          const controlsDiv = document.createElement("div");
+          controlsDiv.className = "tut-controls";
+
+          const doingBtn = document.createElement("button");
+          doingBtn.type = "button";
+          doingBtn.className = "btn-doing";
+          doingBtn.textContent = "Đang làm";
+          doingBtn.setAttribute("aria-pressed", "false");
+          doingBtn.addEventListener("click", () => {
+            const cur = getEntry(item.id).status;
+            setEntry(item.id, { status: cur === "doing" ? "todo" : "doing" });
+            refreshAllUI();
+          });
+
+          const noteBtn = document.createElement("button");
+          noteBtn.type = "button";
+          noteBtn.className = "btn-note";
+          noteBtn.textContent = "Ghi chú";
+          noteBtn.addEventListener("click", () => openNoteDialog(item.id));
+
+          controlsDiv.appendChild(doingBtn);
+          controlsDiv.appendChild(noteBtn);
+
+          itemLi.appendChild(checkLabel);
+          itemLi.appendChild(mainDiv);
+          itemLi.appendChild(controlsDiv);
+          ul.appendChild(itemLi);
+
+          itemEls.set(item.id, {
+            li: itemLi,
+            checkbox,
+            doingBtn,
+            noteBtn,
+            notePreview
+          });
+        }
+
+        body.appendChild(ul);
+        details.appendChild(body);
+        container.appendChild(details);
+
+        catEls.set(cat.slug, {
+          details,
+          progress: summary.querySelector("progress"),
+          countEl: summary.querySelector(".cat-count"),
+          conceptEl: summary.querySelector(".concept-pill")
+        });
+      });
+
+      function updateStatsAndRows() {
+        let totalDone = 0;
+        let completedCats = 0;
+        let masteredPillars = 0;
+
+        for (const cat of CATEGORIES) {
+          let catDone = 0;
+          for (const item of cat.items) {
+            const entry = getEntry(item.id);
+            const refs = itemEls.get(item.id);
+            const isDone = entry.status === "done";
+            const isDoing = entry.status === "doing";
+
+            if (isDone) {
+              catDone++;
+              totalDone++;
+            }
+
+            refs.li.classList.toggle("status-done", isDone);
+            refs.li.classList.toggle("status-doing", isDoing);
+            refs.checkbox.checked = isDone;
+            refs.doingBtn.setAttribute("aria-pressed", String(isDoing));
+
+            const hasExtra = Boolean(entry.note || entry.repoUrl);
+            refs.noteBtn.classList.toggle("has-note", hasExtra);
+            refs.noteBtn.textContent = hasExtra ? "Sửa ghi chú" : "Ghi chú";
+
+            refs.notePreview.innerHTML = "";
+            if (hasExtra) {
+              refs.notePreview.hidden = false;
+              if (entry.note) {
+                const span = document.createElement("span");
+                span.textContent = `📝 ${entry.note}`;
+                refs.notePreview.appendChild(span);
+              }
+              if (entry.repoUrl) {
+                const repoA = document.createElement("a");
+                repoA.className = "tut-repo-link mono";
+                repoA.href = entry.repoUrl;
+                repoA.target = "_blank";
+                repoA.rel = "noopener noreferrer";
+                repoA.textContent = "Repo cá nhân ↗";
+                refs.notePreview.appendChild(repoA);
+              }
+            } else {
+              refs.notePreview.hidden = true;
+            }
+          }
+
+          const catPillarsDone = cat.pillarIds.filter((pid) => Boolean(conceptState.pillars?.[pid])).length;
+          masteredPillars += catPillarsDone;
+
+          const isCatComplete = catDone === cat.items.length || catPillarsDone === cat.pillarIds.length;
+          if (isCatComplete) completedCats++;
+
+          const cRef = catEls.get(cat.slug);
+          cRef.progress.value = catDone;
+          cRef.countEl.textContent = `${catDone}/${cat.items.length}`;
+          cRef.conceptEl.textContent = `Hiểu ${catPillarsDone}/${cat.pillarIds.length}`;
+          cRef.conceptEl.classList.toggle("is-mastered", catPillarsDone === cat.pillarIds.length);
+          cRef.details.classList.toggle("is-cat-done", isCatComplete);
+
+          const nRef = navEls.get(cat.slug);
+          nRef.countEl.textContent = `${catPillarsDone}/${cat.pillarIds.length}`;
+          nRef.btn.classList.toggle("is-complete", isCatComplete);
+          nRef.btn.classList.toggle("is-active", filters.category === cat.slug);
+        }
+
+        const aiDone = Object.values(aiModelState.lessons || {}).filter(Boolean).length;
+        const pct = ((totalDone / TOTAL_ITEMS) * 100).toFixed(1);
+        document.getElementById("stat-concepts").textContent = `${masteredPillars} / ${TOTAL_PILLARS} trụ cột`;
+        document.getElementById("stat-done").textContent = `${totalDone} / ${TOTAL_ITEMS} (${Math.round((totalDone / TOTAL_ITEMS) * 100)}%)`;
+        document.getElementById("stat-aimodel").textContent = `${aiDone} / 43 bài`;
+        document.getElementById("stat-cats").textContent = `${completedCats} / ${CATEGORIES.length}`;
+        document.getElementById("overall-progress").value = totalDone;
+        document.getElementById("overall-pct").textContent = `${pct}%`;
+        clearCatFilterBtn.hidden = !filters.category;
+      }
+
+      function applyFilters() {
+        const q = filters.query.trim().toLowerCase();
+        const hasActiveFilter = Boolean(q || filters.status || filters.lang || filters.tag || filters.domain || filters.category);
+        let matchedItems = 0;
+
+        for (const cat of CATEGORIES) {
+          const cRef = catEls.get(cat.slug);
+          if ((filters.category && filters.category !== cat.slug) || (filters.domain && filters.domain !== cat.domain)) {
+            cRef.details.hidden = true;
+            continue;
+          }
+
+          let catMatches = 0;
+          const catNameMatch = q && (cat.name.toLowerCase().includes(q) || cat.tagline.toLowerCase().includes(q));
+
+          for (const item of cat.items) {
+            const entry = getEntry(item.id);
+            let ok = true;
+
+            if (filters.status === "done" && entry.status !== "done") ok = false;
+            else if (filters.status === "doing" && entry.status !== "doing") ok = false;
+            else if (filters.status === "todo" && entry.status !== "todo") ok = false;
+            else if (filters.status === "noted" && !entry.note && !entry.repoUrl) ok = false;
+
+            if (ok && filters.lang && !item.langs.includes(filters.lang)) ok = false;
+
+            if (ok && filters.tag) {
+              if (filters.tag === "article" && item.tag !== "") ok = false;
+              else if (filters.tag !== "article" && item.tag !== filters.tag) ok = false;
+            }
+
+            if (ok && q && !catNameMatch) {
+              const hay = `${item.title} ${item.langRaw} ${entry.note}`.toLowerCase();
+              if (!hay.includes(q)) ok = false;
+            }
+
+            itemEls.get(item.id).li.hidden = !ok;
+            if (ok) {
+              catMatches++;
+              matchedItems++;
+            }
+          }
+
+          cRef.details.hidden = catMatches === 0;
+          if (hasActiveFilter && catMatches > 0) {
+            cRef.details.open = true;
+          }
+        }
+
+        matchCountEl.textContent = `Hiển thị ${matchedItems} / ${TOTAL_ITEMS}`;
+        emptyStateEl.hidden = matchedItems > 0;
+        updateStatsAndRows();
+        syncToggleAllButton();
+      }
+
+      function refreshAllUI() {
+        applyFilters();
+      }
+
+      // Filter events
+      searchInput.addEventListener("input", () => {
+        filters.query = searchInput.value;
+        applyFilters();
+      });
+
+      langFilter.addEventListener("change", () => {
+        filters.lang = langFilter.value;
+        applyFilters();
+      });
+
+      tagFilter.addEventListener("change", () => {
+        filters.tag = tagFilter.value;
+        applyFilters();
+      });
+
+      mobileCatJump.addEventListener("change", () => {
+        filters.category = mobileCatJump.value;
+        applyFilters();
+      });
+
+      clearCatFilterBtn.addEventListener("click", () => {
+        filters.category = "";
+        mobileCatJump.value = "";
+        applyFilters();
+      });
+
+      statusPills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filters.status = btn.dataset.status;
+          statusPills.forEach((p) => p.setAttribute("aria-pressed", String(p === btn)));
+          applyFilters();
+        });
+      });
+
+      function resetAllFilters() {
+        filters.query = "";
+        filters.status = "";
+        filters.lang = "";
+        filters.tag = "";
+        filters.domain = "";
+        filters.category = "";
+        searchInput.value = "";
+        langFilter.value = "";
+        tagFilter.value = "";
+        mobileCatJump.value = "";
+        statusPills.forEach((p) => p.setAttribute("aria-pressed", String(p.dataset.status === "")));
+        domainPills.forEach((p) => p.setAttribute("aria-pressed", String(p.dataset.domain === "")));
+        applyFilters();
+      }
+
+      document.getElementById("reset-filters-btn").addEventListener("click", resetAllFilters);
+
+      // Keyboard shortcuts: / focuses search, Esc clears when focused
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const active = document.activeElement;
+          const isTyping = active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT");
+          if (!isTyping && !noteDialog.open && !resetDialog.open) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        } else if (e.key === "Escape" && document.activeElement === searchInput && searchInput.value) {
+          searchInput.value = "";
+          filters.query = "";
+          applyFilters();
+        }
+      });
+
+      // Accordion Expand/Collapse All via Invoker Commands + feature-detected fallback
+      function toggleAllCategories() {
+        const expand = toggleAllBtn.getAttribute("aria-expanded") !== "true";
+        for (const { details } of catEls.values()) {
+          if (!details.hidden) details.open = expand;
+        }
+        syncToggleAllButton();
+      }
+
+      function syncToggleAllButton() {
+        const visibleDetails = Array.from(catEls.values()).map((x) => x.details).filter((d) => !d.hidden);
+        const allOpen = visibleDetails.length > 0 && visibleDetails.every((d) => d.open);
+        toggleAllBtn.setAttribute("aria-expanded", String(allOpen));
+      }
+
+      document.addEventListener("command", (event) => {
+        if (event.command !== "--toggle-all") return;
+        toggleAllCategories();
+      }, { capture: true });
+
+      document.addEventListener("toggle", (event) => {
+        if (event.target.matches("#categories-container > details")) {
+          syncToggleAllButton();
+        }
+      }, { capture: true });
+
+      if (!Object.hasOwn(HTMLButtonElement.prototype, "commandForElement")) {
+        toggleAllBtn.addEventListener("click", toggleAllCategories);
+        document.getElementById("reset-btn").addEventListener("click", () => resetDialog.showModal());
+      }
+
+      // closedby="any" fallback for Safari
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const outside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+          let pressedOutside = false;
+          dialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, dialog); });
+          dialog.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+        }
+      }
+
+      // Note dialog logic
+      function openNoteDialog(id) {
+        const found = ITEM_INDEX.get(id);
+        if (!found) return;
+        editingId = id;
+        const entry = getEntry(id);
+        document.getElementById("note-item-title").textContent = `${found.cat.name} — ${found.item.title}`;
+        document.getElementById("note-status").value = entry.status || "todo";
+        document.getElementById("note-repo").value = entry.repoUrl || "";
+        document.getElementById("note-text").value = entry.note || "";
+        noteDialog.showModal();
+      }
+
+      noteDialog.addEventListener("close", () => {
+        const action = noteDialog.returnValue;
+        noteDialog.returnValue = "";
+        if (action === "save" && editingId) {
+          setEntry(editingId, {
+            status: document.getElementById("note-status").value,
+            repoUrl: document.getElementById("note-repo").value,
+            note: document.getElementById("note-text").value
+          });
+          refreshAllUI();
+          showToast("Đã lưu ghi chú.");
+        }
+        editingId = null;
+      });
+
+      // Reset dialog logic
+      resetDialog.addEventListener("close", () => {
+        const action = resetDialog.returnValue;
+        resetDialog.returnValue = "";
+        if (action === "confirm") {
+          state = { version: 1, items: {} };
+          saveState();
+          refreshAllUI();
+          showToast("Đã xóa toàn bộ tiến độ.");
+        }
+      });
+
+      // Export & Import JSON
+      document.getElementById("export-btn").addEventListener("click", () => {
+        const payload = JSON.stringify(state, null, 2);
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const dateStr = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `byox-progress-${dateStr}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Đã xuất file tiến độ JSON.");
+      });
+
+      const importFile = document.getElementById("import-file");
+      document.getElementById("import-btn").addEventListener("click", () => importFile.click());
+      importFile.addEventListener("change", async () => {
+        const file = importFile.files?.[0];
+        importFile.value = "";
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (!parsed || typeof parsed !== "object" || !parsed.items || typeof parsed.items !== "object") {
+            throw new Error("Invalid format");
+          }
+          let importedCount = 0;
+          const nextItems = { ...state.items };
+          for (const [id, val] of Object.entries(parsed.items)) {
+            if (!ITEM_INDEX.has(id) || !val || typeof val !== "object") continue;
+            const status = val.status === "done" || val.status === "doing" ? val.status : "todo";
+            const note = typeof val.note === "string" ? val.note.trim() : "";
+            const repoUrl = typeof val.repoUrl === "string" ? val.repoUrl.trim() : "";
+            if (status !== "todo" || note || repoUrl) {
+              nextItems[id] = { status, note, repoUrl, updatedAt: val.updatedAt || new Date().toISOString() };
+              importedCount++;
+            }
+          }
+          state = { version: 1, items: nextItems };
+          saveState();
+          refreshAllUI();
+          showToast(`Đã nhập ${importedCount} mục tiến độ.`);
+        } catch {
+          showToast("File JSON không hợp lệ.");
+        }
+      });
+
+      // Initial render
+      refreshAllUI();
+    })();
+  </script>
+</body>
+</html>
