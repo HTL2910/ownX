@@ -1625,7 +1625,7 @@ window.BYOX_LABS = window.BYOX_LABS || {};
   // =========================================================================
   window.BYOX_LABS["search-engine"] = {
     summary:
-      "Máy tìm kiếm vận hành qua 3 lớp: Chỉ mục ngược (Inverted Index) gom tập tài liệu ứng viên bằng phép giao 2 con trỏ, BM25 chấm điểm theo độ hiếm IDF và bão hòa tần suất TF, còn PageRank lan truyền uy tín đồ thị liên kết qua vòng lặp hội tụ.",
+      "Máy tìm kiếm vận hành qua 3 lớp: Chỉ mục ngược (Inverted Index) gom tập tài liệu ứng viên bằng phép giao 2 con trỏ, BM25 chấm điểm theo độ hiếm IDF và bão hòa tần suất TF, còn PageRank lan truyền uy tín đồ thị liên kết qua vòng lặp hội tụ, cuối cùng TF-IDF kết hợp Logistic Regression biến chữ thành xác suất phân loại (Bước 4).",
     chapters: [
       {
         id: "step-1",
@@ -2282,6 +2282,162 @@ window.BYOX_LABS = window.BYOX_LABS || {};
 
           helpers.onThemeChange(render);
           render();
+        }
+      },
+
+      {
+        id: "step-4",
+        num: 4,
+        title: "TF-IDF → Logistic Regression — Từ chữ thành số, từ số thành xác suất",
+        problem:
+          "BM25 chỉ xếp hạng đoạn nào khớp câu hỏi. Còn muốn máy tự phân loại câu khách nói (đổi trả hay giao hàng?) kèm độ chắc chắn thì sao? Làm sao biến một câu chữ thành vector số, rồi học ra trọng số cho từng từ chỉ từ vài câu mẫu có nhãn?",
+        theory: {
+          summary: "TF-IDF biến mỗi từ thành một đặc trưng số; Logistic Regression cộng điểm có trọng số rồi nén bằng sigmoid thành xác suất",
+          formula: "x_i = TF_i · IDF_i (rồi chuẩn hóa L2)  →  z = Σ wᵢ·xᵢ + b  →  p = σ(z) = 1 / (1 + e⁻ᶻ)",
+          cards: [
+            {
+              label: "TF-IDF",
+              desc: "TF = số lần từ xuất hiện / số từ của câu; IDF = ln((1+N)/(1+df)) + 1 phạt từ có mặt ở mọi câu. Từ vừa nhiều trong câu này vừa hiếm ở câu khác có điểm cao."
+            },
+            {
+              label: "Sigmoid & Loss",
+              desc: "σ(z) ép điểm z về (0,1). Loss = −ln p cho nhãn đúng: đoán chắc mà sai bị phạt rất nặng, đoán đúng thì loss gần 0."
+            },
+            {
+              label: "Gradient Descent",
+              desc: "Mỗi vòng, w_i trừ đi tốc độ học × (p − nhãn) × x_i. Từ nào xuất hiện nhiều ở nhóm 1 thì w_i tăng dần, từ nhóm 0 thì w_i âm."
+            }
+          ],
+          steps: [
+            "Bấm 'Học 1 vòng' vài lần rồi 'Học 50 vòng' để xem loss giảm và độ chính xác tăng.",
+            "Quan sát thanh trọng số: cam kéo về 'đổi trả', xanh kéo về 'giao hàng'.",
+            "Gõ câu mới để xem mỗi từ đóng góp bao nhiêu điểm; thử câu ngoài chủ đề để thấy mô hình vẫn ép chọn một nhóm."
+          ]
+        },
+        points: [
+          "TF-IDF là bước biến chữ thành số; BM25 trong máy tìm kiếm cũng là họ hàng của nó (thêm bão hòa TF và chuẩn hóa độ dài).",
+          "Logistic Regression học trọng số w cho từng từ bằng gradient descent; đầu ra là xác suất nên đo được độ chắc chắn.",
+          "Mô hình chỉ biết các nhóm đã học: câu ngoài chủ đề vẫn bị ép về một nhóm, nên hệ thống thật cần ngưỡng 'không chắc thì không trả lời'."
+        ],
+        quiz: {
+          q: "Một câu hỏi hoàn toàn ngoài chủ đề (ví dụ 'xin chào cho tôi hỏi') vẫn được bộ phân loại 2 nhóm cho 76% là 'đổi trả'. Cách xử lý đúng trong hệ thống thật là gì?",
+          options: [
+            "Tin kết quả 76% vì đó là xác suất mô hình tính ra",
+            "Đặt ngưỡng độ tin cậy/độ phủ từ khóa: dưới ngưỡng thì trả rỗng và chuyển nhân viên hoặc hỏi lại",
+            "Tăng tốc độ học để mô hình bớt sai"
+          ],
+          answer: 1,
+          explain:
+            "Mô hình 2 nhóm buộc phải chọn một nhóm. Xác suất chỉ cho biết nó nghiêng về phía nào, không cho biết câu có thuộc phạm vi hay không, nên cần ngưỡng riêng cho trường hợp ngoài phạm vi."
+        },
+        mount(box, helpers) {
+          const TRAIN = [
+            ["tôi muốn trả hàng", 1], ["hoàn tiền cho tôi", 1], ["hàng bị lỗi tôi muốn đổi", 1], ["đổi trả trong bao lâu", 1],
+            ["bao lâu thì được hoàn tiền", 1], ["sản phẩm lỗi muốn trả lại", 1], ["trả hàng mất phí không", 1], ["hàng hỏng tôi cần đổi trả", 1],
+            ["phí ship bao nhiêu", 0], ["giao hàng mấy ngày", 0], ["bao giờ hàng được giao", 0], ["đơn của tôi giao chưa", 0],
+            ["có giao hỏa tốc không", 0], ["giao hàng cuối tuần được không", 0], ["shipper giao tới đâu rồi", 0], ["tra cứu vận đơn ở đâu", 0]
+          ];
+          const words = (s) => s.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+          const docs = TRAIN.map((t) => words(t[0]));
+          const N = docs.length;
+          const V = [...new Set(docs.flat())];
+          const vi = Object.fromEntries(V.map((w, i) => [w, i]));
+          const idf = V.map((w) => Math.log((1 + N) / (1 + docs.filter((d) => d.includes(w)).length)) + 1);
+          const vec = (text) => {
+            const t = words(text);
+            const x = new Array(V.length).fill(0);
+            t.forEach((w) => { if (w in vi) x[vi[w]] += 1; });
+            for (let i = 0; i < x.length; i++) x[i] = (x[i] / (t.length || 1)) * idf[i];
+            const n = Math.hypot(...x) || 1;
+            return x.map((v) => v / n);
+          };
+          const X = TRAIN.map((t) => vec(t[0]));
+          const Y = TRAIN.map((t) => t[1]);
+          const sig = (z) => 1 / (1 + Math.exp(-z));
+          let W, B, epochs;
+          const reset = () => { W = new Array(V.length).fill(0); B = 0; epochs = 0; };
+          reset();
+
+          box.innerHTML = `
+            <div class="lab-header">
+              <span class="lab-title">Học phân loại: đổi trả (1) hay giao hàng (0) — ${N} câu mẫu</span>
+              <span class="badge badge-brand mono se4-badge"></span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.5rem;">
+              <button class="btn se4-1">Học 1 vòng</button>
+              <button class="btn se4-50">Học 50 vòng</button>
+              <button class="btn se4-reset">Làm lại</button>
+            </div>
+            <div class="se4-weights" style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;font-size:0.82rem;"></div>
+            <div style="margin-top:0.7rem;">
+              <input type="text" class="se4-in" value="tôi muốn trả hàng và hoàn tiền" style="width:100%;padding:0.45rem 0.6rem;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:inherit;" aria-label="Câu cần phân loại">
+              <div class="se4-verdict mono" style="margin-top:0.4rem;font-weight:700;"></div>
+              <div class="se4-contrib" style="font-size:0.82rem;margin-top:0.3rem;"></div>
+            </div>
+          `;
+          const q = (s) => box.querySelector(s);
+
+          function train(n) {
+            for (let e = 0; e < n; e++) {
+              const g = new Array(V.length).fill(0);
+              let gb = 0;
+              X.forEach((x, k) => {
+                let z = B;
+                for (let i = 0; i < x.length; i++) z += W[i] * x[i];
+                const err = sig(z) - Y[k];
+                for (let i = 0; i < x.length; i++) g[i] += err * x[i];
+                gb += err;
+              });
+              for (let i = 0; i < W.length; i++) W[i] -= (3 * g[i]) / N;
+              B -= (3 * gb) / N;
+              epochs++;
+            }
+            render();
+          }
+          function stats() {
+            let loss = 0, ok = 0;
+            X.forEach((x, k) => {
+              let z = B;
+              for (let i = 0; i < x.length; i++) z += W[i] * x[i];
+              const p = sig(z);
+              loss += -(Y[k] ? Math.log(p + 1e-9) : Math.log(1 - p + 1e-9));
+              ok += (p >= 0.5) === (Y[k] === 1);
+            });
+            return { loss: loss / N, acc: ok / N };
+          }
+          function bars(list, color) {
+            const m = Math.max(...list.map((r) => Math.abs(r[0])), 0.01);
+            return list.map(([w, i]) =>
+              `<div style="display:flex;align-items:center;gap:0.4rem;margin:2px 0;"><span style="width:64px;text-align:right;">${V[i]}</span><span style="display:inline-block;height:12px;border-radius:3px;background:${color};width:${Math.round((Math.abs(w) / m) * 90)}px;"></span><span class="mono" style="color:var(--muted);">${w.toFixed(2)}</span></div>`
+            ).join("");
+          }
+          function classify() {
+            const text = q(".se4-in").value;
+            const x = vec(text);
+            let z = B;
+            const parts = [];
+            x.forEach((v, i) => { if (v > 0) { const c = W[i] * v; z += c; parts.push([V[i], c]); } });
+            const p = sig(z);
+            q(".se4-verdict").textContent = `p(đổi trả) = ${(p * 100).toFixed(1)}%  →  ${p >= 0.5 ? "ĐỔI TRẢ" : "GIAO HÀNG"}   (z = ${z.toFixed(2)})`;
+            parts.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+            q(".se4-contrib").innerHTML = parts.length
+              ? parts.map(([w, c]) => `<span style="margin-right:0.8rem;color:${c >= 0 ? "var(--warn)" : "var(--brand)"};">${w} ${c >= 0 ? "+" : ""}${c.toFixed(2)}</span>`).join("") + `<span class="mono" style="color:var(--muted);">b ${B >= 0 ? "+" : ""}${B.toFixed(2)}</span>`
+              : `<span style="color:var(--muted);">Không có từ nào mô hình từng thấy, chỉ còn điểm nền b.</span>`;
+          }
+          function render() {
+            const s = stats();
+            q(".se4-badge").textContent = `vòng ${epochs} · loss ${s.loss.toFixed(3)} · đúng ${Math.round(s.acc * 100)}%`;
+            const idx = W.map((w, i) => [w, i]).sort((a, b) => b[0] - a[0]);
+            q(".se4-weights").innerHTML =
+              `<div><b style="color:var(--warn);">Kéo về "đổi trả"</b>${bars(idx.slice(0, 6), "var(--warn)")}</div>` +
+              `<div><b style="color:var(--brand);">Kéo về "giao hàng"</b>${bars(idx.slice(-6).reverse(), "var(--brand)")}</div>`;
+            classify();
+          }
+          q(".se4-1").addEventListener("click", () => train(1));
+          q(".se4-50").addEventListener("click", () => train(50));
+          q(".se4-reset").addEventListener("click", () => { reset(); render(); });
+          q(".se4-in").addEventListener("input", classify);
+          train(1);
         }
       }
     ]

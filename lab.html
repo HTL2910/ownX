@@ -939,7 +939,7 @@
         const railSumA = document.createElement("a");
         railSumA.className = "rail-link";
         railSumA.href = "#step-summary";
-        railSumA.innerHTML = `<span>4. Tổng kết &amp; Nguồn gốc</span><span class="mono" id="rail-ref-cnt"></span>`;
+        railSumA.innerHTML = `<span>${chapters.length + 1}. Tổng kết &amp; Nguồn gốc</span><span class="mono" id="rail-ref-cnt"></span>`;
         railSumLi.appendChild(railSumA);
         railList.appendChild(railSumLi);
 
@@ -954,8 +954,8 @@
         summaryArt.innerHTML = `
           <div class="chap-head">
             <div>
-              <span class="chap-kicker">Bước 4 / Tổng kết chuỗi tư duy</span>
-              <h2 class="chap-title">Toàn cảnh ${TOPIC.name} (Bước 1 → Bước 3)</h2>
+              <span class="chap-kicker">Bước ${chapters.length + 1} / Tổng kết chuỗi tư duy</span>
+              <h2 class="chap-title">Toàn cảnh ${TOPIC.name} (Bước 1 → Bước ${chapters.length})</h2>
             </div>
             <a class="btn-link btn-primary" href="./index.html#${TOPIC.slug}">Về bảng 31 chủ đề →</a>
           </div>
